@@ -1,0 +1,17 @@
+scorer: bge-small-en-v1.5
+
+## where v2 loses the answer (share of cases)
+stage                                            template, all test5       template, 120 study cases  model-written, 120 study cases
+correct                                                        0.715                           0.675                           0.567
+intent wrong                                                   0.021                           0.075                           0.300
+date wrong                                                     0.000                           0.000                           0.000
+should abstain                                                 0.046                           0.075                           0.025
+gold not retrieved                                             0.013                           0.025                           0.000
+gold cut by gate                                               0.150                           0.108                           0.083
+gold ineligible under used dates                               0.000                           0.000                           0.000
+wrong family ranked first                                      0.055                           0.042                           0.025
+wrong version of right family                                  0.000                           0.000                           0.000
+
+## difficulty: template test5, v2 top-1 (n)
+  gold rule's publication-to-effective lag: retroactive 0.802 (253) | 0-13 days 0.527 (131) | 14-59 days 0.607 (407) | 60+ days 0.738 (103) | no answer 0.838 (358)
+  rules in the cluster: 4-5 0.701 (284) | 6-10 0.723 (383) | 11+ 0.716 (585)

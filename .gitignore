@@ -35,3 +35,5 @@ annotation/codex_sim/labeller_*.csv
 reports/codex_sim/raw/
 reports/llm_rerank*/*.json
 reports/codex_sim/adjudication_local.txt
+# round-2 audit and re-ranker outputs reveal case answers
+reports/exp2/raw/

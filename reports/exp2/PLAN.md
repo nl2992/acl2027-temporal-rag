@@ -1,0 +1,44 @@
+# Improvement round 2: plan, written before any new output is read (2026-11-28)
+
+All "readers", "writers", "auditors" and "parsers" below are language models through `codex exec`. Nothing here is human data.
+
+## Proposed improvements
+
+| # | Addresses | Experiment |
+|---|---|---|
+| E1 | missing analysis (HKUSTDial guide: error taxonomy, difficulty) | where v2 misses on template and rewritten questions; top-1 by publication-to-effective lag and by cluster size |
+| E2 | some "effective" dates are expiry dates | a model reads each DATES statement (not shown the recorded date) and extracts start and end; compare, then rescore |
+| E3 | clusters may not be replacement chains | a model labels each cluster: chain / mixed subjects / separate events; rescore by label |
+| E4 | router and parser break on rewording and t != h | model query parser (intent, t, h) feeding the unchanged v2; plus a repaired regex parser as the cheap baseline |
+| E5 | no untouched families left in the paper | test6: the 27 families never sampled into any batch |
+
+## Data
+- test6: the 27 families of `families_v3_full.json` not used by test3/4/5 (leftovers of seeded sampling). Same rules as before: drop a rule whose recorded effective date does not appear in its DATES text; drop families with fewer than 4 rules; cases built with the `build_pilot.py` logic. Retrieval corpus = old corpus + test6. Mostly fisheries and drawbridges.
+- DEV: question writing and parser development use dev/dev2 families only.
+- NEW-A: test5 families, cases not among the 120 study cases. NEW-B: test6. Each: 30 cases per intent with one date (or none), plus 60 two-date cases (30 with h < t, 30 with h > t). DEV has the same shape.
+
+## Roles and models
+- Writers: gpt-6.1-sol, gpt-6.1-terra (same instructions as the first stand-in study).
+- Parsers (see only the question and today's date): gpt-6-luna (primary), gpt-6.2-sol (secondary).
+- Re-ranker baseline: gpt-6-luna, BM25 top 20, same prompt as before.
+- Auditors: gpt-6-luna.
+
+## Systems and settings (frozen)
+v2 with K=50 (BM25) / 100 (dense), delta=1.5. B2 gated (100, 1.5), B3 gated (50, 1.5), router over them as chosen earlier on dev.
+Compared: v2+regex (original), v2+repaired regex, v2+model parser (luna, sol), router over B2/B3 + model parser (luna), LLM re-ranker, v2 with true intent and dates.
+The parser prompt and the regex repair may be changed only after looking at DEV. Each is then frozen and run once on NEW-A, NEW-B and the 120 old cases.
+
+## Primary comparison
+Top-1 on NEW-B (all 180 questions), v2+model parser (luna) minus v2+regex, family-cluster bootstrap.
+Secondary: minus router over B2/B3 with the same model parse (does the two-clock filter still matter once the question is understood?).
+Reported on all sets whatever the sign.
+
+## Audits
+Audit results never replace the frozen test5 labels or headline numbers; they are reported beside them. Raw audit and re-ranker outputs reveal case answers: kept local (`reports/exp2/raw/`, gitignored).
+
+## Log (before any NEW-A / NEW-B / old-set output is read)
+- 2026-11-28 11:2x: test6 built: 27 families, 233 rules, 390 cases; no rule dropped.
+- Codex usage limit hit at about 11:35 after DEV and part of NEW-A question writing; resumed after the 13:17 reset by `src/pilot/exp2_run.sh`.
+- Parser batch size 20 -> 40 and re-ranker batch kept at 8, to spare quota (changed before any parser output).
+- E4 regex repair frozen: `src/pilot/parser_v3.py`, written from DEV questions only; 0.978 intent-and-dates on DEV (development fit, not a result).
+9cf11efe04d51265ed83a3976cb65e051427d9e3010d5b20ee6c498fffe6bbf8  src/pilot/parser_v3.py

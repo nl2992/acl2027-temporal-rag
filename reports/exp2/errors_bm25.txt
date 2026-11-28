@@ -1,0 +1,17 @@
+scorer: BM25
+
+## where v2 loses the answer (share of cases)
+stage                                            template, all test5       template, 120 study cases  model-written, 120 study cases
+correct                                                        0.780                           0.758                           0.500
+intent wrong                                                   0.021                           0.075                           0.325
+date wrong                                                     0.000                           0.000                           0.000
+should abstain                                                 0.029                           0.042                           0.042
+gold not retrieved                                             0.025                           0.042                           0.050
+gold cut by gate                                               0.100                           0.042                           0.058
+gold ineligible under used dates                               0.000                           0.000                           0.000
+wrong family ranked first                                      0.046                           0.042                           0.025
+wrong version of right family                                  0.000                           0.000                           0.000
+
+## difficulty: template test5, v2 top-1 (n)
+  gold rule's publication-to-effective lag: retroactive 0.889 (253) | 0-13 days 0.603 (131) | 14-59 days 0.646 (407) | 60+ days 0.854 (103) | no answer 0.899 (358)
+  rules in the cluster: 4-5 0.775 (284) | 6-10 0.815 (383) | 11+ 0.761 (585)

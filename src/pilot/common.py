@@ -1,7 +1,9 @@
 """Pilot baselines B0-B4 on Federal Register two-clock cases. CPU only, metadata-derived labels."""
 import json, math, re, collections, datetime as dt, random
 D = dt.date.fromisoformat
-C = json.load(open("data/pilot/corpus.json")); cases = json.load(open("data/pilot/cases.json"))
+import os
+# CORPUS / CASES select another batch (test6); the defaults are the original files
+C = json.load(open(os.environ.get("CORPUS") or "data/pilot/corpus.json")); cases = json.load(open(os.environ.get("CASES") or "data/pilot/cases.json"))
 tok = lambda s: re.findall(r"[a-z0-9]+", s.lower())
 docs = {i: tok(d["title"] + " " + d["abstract"]) for i, d in C.items()}
 N = len(docs); avg = sum(map(len, docs.values())) / N
