@@ -134,3 +134,6 @@ Paper recast as a failure analysis (new title, abstract, structure, summary tabl
 
 ## 2026-11-27 (round 5 review: 3/10, not ready; reviewer gpt-6-luna high)
 Cheaper reviewer than rounds 1-4 (gpt-6-astra), so the score is not comparable. Fixed: "every system loses accuracy" overstated (dense v2 with true intent and dates does not drop); re-ranker gold availability now reported (.78/.85 on model-written, .91/.93 on templates); judge model (claude-sonnet-5-5) and instructions saved to annotation/judge/PROMPTS.md from session logs. Own check: conclusion wrongly said the date parser failed on rewritten questions; corrected. Not fixed (needs new evidence): replacement relations, date roles, independently written questions.
+
+## 2026-11-28: improvement round 2
+Executed: error breakdown, test6 build, model query parser and repaired regex parser on fresh model-written sets, re-ranker, model audits of date roles and cluster replacement. Written into paper/main.tex (new section "What Repairs the Language Failure", audit paragraphs). Not verified: no human questions, labels or audits; the reading of the 20 date disagreements is the assistant's. Next: ARIS review loop.

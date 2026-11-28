@@ -185,3 +185,11 @@ Paper recast as a failure analysis (new title, abstract, structure, summary tabl
 
 ## 2026-11-27 (round 5 review: 3/10, not ready; reviewer gpt-6-luna high)
 Cheaper reviewer than rounds 1-4 (gpt-6-astra), so the score is not comparable. Fixed: "every system loses accuracy" overstated (dense v2 with true intent and dates does not drop); re-ranker gold availability now reported (.78/.85 on model-written, .91/.93 on templates); judge model (claude-sonnet-5-5) and instructions saved to annotation/judge/PROMPTS.md from session logs. Own check: conclusion wrongly said the date parser failed on rewritten questions; corrected. Not fixed (needs new evidence): replacement relations, date roles, independently written questions.
+
+## 2026-11-28: improvement round 2 (plan in reports/exp2/PLAN.md; all writers, parsers, auditors are language models via codex exec)
+Commands: `python3 -B src/pilot/build_test6.py`; `src/pilot/exp2_run.sh "exp2.py write SET" "exp2.py parse SET [luna|sol]" "exp2.py rerank SET" "exp2_audit.py dates|chains"`; `python3 -B src/pilot/exp2.py score SET [--dense]`; `exp2_audit.py score [--dense]`; `exp2_errors.py [--dense]`. Outputs: reports/exp2/ (raw replies local).
+- test6: 27 never-sampled families, 233 rules, 390 cases.
+- DEV (180 q): parse accuracy regex .461, repaired regex .978, gpt-6-luna 1.000; prompt and parser_v3 frozen afterwards.
+- Primary (NEW-B, 177 q): v2+model parser minus v2+regex +.136 [.079,.199] BM25, +.186 [.123,.249] dense. NEW-A +.094, +.144. Old 120 (not independent of the prompt) +.142, +.175.
+- Cluster audit (test5): 55 chain, 33 events, 12 mixed. Date audit: 20/885 starts differ; confirmed errors move v2 .780->.777; the all-values rescore (79 gold changes) includes auditor misses.
+- Failures: one Codex usage limit (resumed 13:17); one invalid-JSON reply redrawn.

@@ -9,7 +9,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A question about an official rule can constrain two clocks: when the rule \emph{applied} (valid time) and when it could have been \emph{known} (publication time). We ask where a straightforward system for such questions breaks: a cue-based intent router, a date parser, hard eligibility under the requested clock and a semantic gate. We probe it on 3{,}650 Federal Register final rules grouped into 405 title clusters, with gold answers derived from the same dates and ordering rules the system uses. On template queries over 100 held-out clusters it looks successful: 0.78 top-1 with BM25 (0.71 with a small dense retriever), against 0.67 (0.62) for a router that switches between two single-clock baselines. The result does not survive closer tests. On 120 questions rewritten by language models (not human data), router accuracy on the same cases falls from 0.92 to 0.49, the system (0.50) is no better than switching between baselines (0.51), and a language-model re-ranker reaches 0.71 to 0.77. When target date and knowledge horizon differ, in the wording we tried, the parser swaps them whenever the horizon is earlier. The benchmark has failures of its own: shortening the title in the query lowers top-1 to 0.35, some clusters join unrelated rules, and some recorded effective dates are really expiry dates. The two clocks change which answer is correct; showing that a system handles them takes more than templates over constructed labels.
+A question about an official rule can constrain two clocks: when the rule \emph{applied} (valid time) and when it could have been \emph{known} (publication time). We ask where a straightforward system for such questions breaks: a cue-based intent router, a date parser, hard eligibility under the requested clock and a semantic gate. We probe it on 3{,}650 Federal Register final rules grouped into 405 title clusters, with gold answers derived from the same dates and ordering rules the system uses. On template queries over 100 held-out clusters it looks successful: 0.78 top-1 with BM25 (0.71 with a small dense retriever), against 0.67 (0.62) for a router that switches between two single-clock baselines. The result does not survive closer tests. On 120 questions rewritten by language models (not human data), router accuracy on the same cases falls from 0.92 to 0.49, the system (0.50) is no better than switching between baselines (0.51), and a language-model re-ranker reaches 0.71 to 0.77. When target date and knowledge horizon differ, in the wording we tried, the parser swaps them whenever the horizon is earlier. The benchmark has failures of its own: shortening the title in the query lowers top-1 to 0.35, some clusters join unrelated rules, and some recorded effective dates are really expiry dates. One repair holds on new model-written questions: letting a language model read only the intent and the two dates, with the date filter and ranking unchanged, raises top-1 on 27 families never used before from 0.50 to 0.63 (0.55 to 0.74 dense), matching the system given the true intent and dates. What is left is mostly the semantic gate and abstention. A model audit judges only 55 of the 100 test clusters to be replacement chains. The two clocks change which answer is correct; showing that a system handles them takes more than templates over constructed labels.
 \end{abstract}
 
 \section{Introduction}
@@ -24,9 +24,9 @@ In official sources a document has at least two relevant times. Consider the Con
 
 A natural design follows: detect which clock the question constrains, filter by it, and rank what is left. Such a design can score well on probes built from the same dates it filters on. This paper asks what that score is worth. We build the design, show that it beats single-clock rankers on template probes, and then test the three things the templates hold fixed: the wording of the question, the relation between target date and horizon, and the correctness of the data behind the labels. Table~\ref{tab:failures} summarises what breaks.
 
-We ask three questions. \textbf{RQ1}: does choosing the clock per query help on template probes? \textbf{RQ2}: does that help survive changes to the question? \textbf{RQ3}: what can the benchmark itself not detect?
+We ask three questions. \textbf{RQ1}: does choosing the clock per query help on template probes? \textbf{RQ2}: does that help survive changes to the question? \textbf{RQ3}: what can the benchmark itself not detect? \textbf{RQ4}: what repairs the language failure, and what remains?
 
-We contribute (i) a formulation with an explicit target time $t$, horizon $h$ and four intents (Section~\ref{sec:form}); (ii) probes of date-based selection over automatically formed title clusters of recurring rules, with matched single-clock controls (Sections~\ref{sec:data}--\ref{sec:template}); and (iii) a failure analysis that separates the language interface from ranking and from the construction of the benchmark (Section~\ref{sec:fail}). The system studied here is a transparent baseline, not a proposed solution.
+We contribute (i) a formulation with an explicit target time $t$, horizon $h$ and four intents (Section~\ref{sec:form}); (ii) probes of date-based selection over automatically formed title clusters of recurring rules, with matched single-clock controls (Sections~\ref{sec:data}--\ref{sec:template}); (iii) a failure analysis that separates the language interface from ranking and from the construction of the benchmark (Section~\ref{sec:fail}); and (iv) a repair of the language interface tested on questions and families not used to develop it (Section~\ref{sec:repair}). The system studied here is a transparent baseline, not a proposed solution.
 
 \begin{table*}[t]\centering\footnotesize
 \begin{tabular}{p{0.24\textwidth}p{0.62\textwidth}c}\toprule
@@ -37,9 +37,10 @@ Horizon earlier than target & parser swaps the dates in all 447 probes; router r
 Title is shortened to four words & top-1 .78 $\rightarrow$ .35 & \ref{sec:easy} \\
 Key and system share rules & .98 once the right cluster is given & \ref{sec:easy} \\
 Clusters join unrelated rules & 18 of 405 flagged by a CFR-part screen & \ref{sec:databreak} \\
+Clusters are not replacement chains & model audit: 33 of 100 are separate events, 12 mixed & \ref{sec:databreak} \\
 ``Effective'' date is an expiry date & confirmed in individual records; 19 rules flagged by a text screen & \ref{sec:databreak} \\\bottomrule
 \end{tabular}
-\caption{Failures found, with BM25 where a score is given. Rewording rows use 120 \texttt{test5} questions rewritten by language models. Both screens are heuristics, not audits.}\label{tab:failures}
+\caption{Failures found, with BM25 where a score is given. Rewording rows use 120 \texttt{test5} questions rewritten by language models. The screens are heuristics and the audit is by a language model; none is a human audit.}\label{tab:failures}
 \end{table*}
 
 \section{Related Work}
@@ -105,25 +106,23 @@ Router over B2/B3 + gate & .67 & .15 & .62 & .13 \\
 \section{What Holds on Templates}\label{sec:template}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figures/fig_overall.pdf}
+\includegraphics[width=.86\textwidth]{figures/fig_overall.pdf}
 \caption{On templates, routed eligibility leads every baseline (\texttt{test5}). Hatched bars use a semantic gate. The dashed line is the top-1 of a system that always abstains.}\label{fig:overall}
 \end{figure*}
 
 \textbf{Main result.} Routed v2 reaches 0.78 top-1 with BM25 and 0.71 with the dense scorer (Table~\ref{tab:main}, Figure~\ref{fig:overall}). The strongest single baseline is the gated validity filter, at 0.50 and 0.47; the gain over it is $+.28$ [.25,.31] with BM25 and $+.24$ [.21,.28] dense (family-cluster bootstrap, 100 families). The stronger control lets our router choose, for each routed intent, between the gated validity filter and the gated publication cutoff (choice made on dev); it reaches 0.67 and 0.62, so switching clocks accounts for much of the gain. Routed v2 is ahead of it by $+.11$ [.06,.16] and $+.10$ [.05,.15], mainly on valid-known queries, which neither baseline expresses. Over requiring both clocks without a router the gain is $+.33$ [.30,.36] and $+.30$ [.27,.33], and over $\lambda$-weighting (v1) it is $+.22$ [.16,.30] and $+.23$ [.14,.31]. Adding the gate raises B3 from 0.38 to 0.50 with BM25, with the pool size chosen on dev in both cases.
 
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{figures/fig_by_intent.pdf}
+\includegraphics[width=.8\textwidth]{figures/fig_by_intent.pdf}
 \caption{A single-clock baseline does well on the intent it models and fails on another (top-1 by intent, \texttt{test5}).}\label{fig:intent}
 \end{figure*}
 
 \textbf{By intent.} Figure~\ref{fig:intent} shows that routed v2 does not beat a gated single-clock baseline on that baseline's own intent by any large margin. With BM25 the gated validity filter equals v2 on valid-at (both 0.81), and the gated publication cutoff is better on known-at (0.88 against 0.81). On current queries the gated validity filter is also better (0.77 against 0.68), mainly because the router sends a current query whose title contains a year to a dated intent; with the intent given, v2 scores 0.78. What neither single baseline can do is serve both kinds of question: the filter scores 0.00 on known-at and the cutoff 0.01 on valid-at.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figures/fig_ablation.pdf}
-\caption{Removing the router, eligibility or gate costs accuracy, and so does cutting the title (v2, BM25, \texttt{test5}). Ablations above the line, diagnostics below.}\label{fig:abl}
-\end{figure}
 
 \textbf{Ablation.} In Figure~\ref{fig:abl}, assuming one intent for every query gives 0.27 to 0.47, and dropping the semantic gate gives 0.45. Dropping eligibility gives 0.07, but part of that collapse is an artifact: the temporal gap is clipped at zero, so later documents look perfectly matched. With an absolute gap the figure is 0.33.
+
+\textbf{Difficulty.} By the gold rule's publication-to-effective lag, v2 reaches 0.89 on retroactive rules (253 cases) and 0.85 at 60 days or more (103), but 0.60 below 14 days (131) and 0.65 at 14--59 days (407); with no qualifying rule it reaches 0.90 (358). Cluster size matters little (0.76 to 0.82). The largest single loss on templates is the gate removing the gold rule (0.10 of cases with BM25, 0.15 dense).
 
 \textbf{Finding 1 (RQ1).} These results establish a narrow point: on probes built so that the clocks disagree, a ranker committed to one clock cannot serve questions about the other. They do not show that the system understands questions or finds legally applicable evidence.
 
@@ -154,13 +153,15 @@ On these questions every system in the upper part of the table that parses inten
 
 A language-model re-ranker (gpt-6.1-sol) given the question, today's date and each candidate's title, publication date, effective date and the first 200 characters of its DATES statement, with one untuned prompt and no intent label, beats v2 on these questions by $+.21$ [.13,.29] with v2's gated pool and $+.27$ [.18,.35] with BM25's top 20. On a separate sample of 120 template cases it is not distinguishable from v2 (0.78 against 0.82; difference $-.04$ [$-.11$,$.02$]). The re-ranker can only be right when the gold rule is among its candidates, which holds for 0.78 (gated) and 0.85 (top 20) of the model-written questions, and 0.91 and 0.93 on the template sample. It shares a vendor with the writers, which may favour it.
 
+Assigning each miss to the first stage that loses the answer, a wrong intent accounts for 0.33 of the 120 rewritten questions with BM25 (0.30 dense), against 0.02 of all template cases; no loss comes from a wrong date.
+
 For example, ``As of March 1, 2022, what was the newest issued revision to maturity requirements for avocados from South Florida and imports, whether or not it had taken effect?'' asks for the latest publication. The router reads it as valid-at: \emph{requirements}, a word naming the rule's subject, is one of its validity cues.
 
 \textbf{Finding 2 (RQ2).} The system's advantage over switching between baselines did not survive rewording. A router that matches cue words cannot tell a word about the clock from a word about the subject.
 
 \subsection{Separating target and horizon}\label{sec:twodate}
 
-Every probe above uses $h=t$, today, or no restriction. As a first test of $t\neq h$ we moved $h$ of the 447 valid-known \texttt{test5} cases to 180 days before $t$ and to 365 days after it (capped at today) and asked ``\textit{title} rule in effect on \textit{t} as known on \textit{h}''. This wording exposes the language interface, not the ranking. The router never reads it as valid-known. The parser, even when given the intent, swaps the two dates in all 447 earlier-horizon cases, because it does not read ``known on'' as a horizon cue; it parses all later-horizon cases correctly. With the earlier horizon, BM25 top-1 is 0.37 for routed v2 (51\% inadmissible) and 0.64 for the both-clocks control (15\%), and both numbers reflect wrong inputs. As a diagnostic, v2 given the true intent and dates reaches 0.77 (dense 0.74) with the earlier horizon and 0.75 (0.74) with the later one. We have not changed the parser; a repair needs separate development wording and new cases.
+Every probe above uses $h=t$, today, or no restriction. As a first test of $t\neq h$ we moved $h$ of the 447 valid-known \texttt{test5} cases to 180 days before $t$ and to 365 days after it (capped at today) and asked ``\textit{title} rule in effect on \textit{t} as known on \textit{h}''. This wording exposes the language interface, not the ranking. The router never reads it as valid-known. The parser, even when given the intent, swaps the two dates in all 447 earlier-horizon cases, because it does not read ``known on'' as a horizon cue; it parses all later-horizon cases correctly. With the earlier horizon, BM25 top-1 is 0.37 for routed v2 (51\% inadmissible) and 0.64 for the both-clocks control (15\%), and both numbers reflect wrong inputs. As a diagnostic, v2 given the true intent and dates reaches 0.77 (dense 0.74) with the earlier horizon and 0.75 (0.74) with the later one. A repair developed on separate wording and tested on new cases is in Section~\ref{sec:repair}.
 
 \textbf{Finding 3 (RQ2).} Probes with one shared date never tested whether the parser can tell target from horizon, and in the wording we tried it cannot when the horizon comes first.
 
@@ -176,7 +177,7 @@ On a first sample of 120 cases from \texttt{test3} and \texttt{test4}, agreement
 
 The model labellers of Section~\ref{sec:rewrite} give a second, similar check. Two models answered 80 questions each from the gold family only. They agreed on all 40 shared questions and with our key on 117 of 120. A third model, shown both answers to the three disagreements, sided with the labeller on two, which points to errors in how the key reads some DATES statements; we have not changed the key. This shows the key can mostly be recovered from the DATES text by a similar reader; it is not evidence of human agreement.
 
-None of these readers checked whether the rules in a cluster replace one another, and none is a human annotator.
+None of these readers checked whether the rules in a cluster replace one another (a model audit of that follows), and none is a human annotator.
 
 \textbf{Finding 4 (RQ3).} Reader agreement shows that the labelling rule can be recovered from the DATES text. It does not show that the labelled rule is the legally applicable one.
 
@@ -184,19 +185,55 @@ None of these readers checked whether the rules in a cluster replace one another
 
 \textbf{Clusters.} A shared title does not make a replacement chain. As a heuristic screen we flag clusters whose rules cite known CFR parts that do not overlap: 18 of 405 (6 of the 100 in \texttt{test5}, 59 cases). For example, one \emph{privacy act regulations} cluster joins rules of four different agencies, and in such a cluster the ``latest version'' label has no legal meaning. The screen is not an audit: a shared part does not show that one rule replaces another, and different parts do not prove that none does. In an exploratory rerun without the flagged clusters, routed v2 reaches 0.81 with BM25 and 0.74 dense, against 0.70 and 0.63 for the router over baselines. We keep \texttt{test5} as frozen.
 
-\textbf{Date roles.} The effective date from the API appears somewhere in the DATES text for 3{,}649 of 3{,}650 rules; four rules whose API date conflicts with their own text were excluded. This checks occurrence, not role. In some inseason fishery actions the API's effective date is the date the action \emph{expires}: for example, 2021-02127 became applicable on 21 January 2021 and remained in effect through 1 September 2021, the date recorded as effective. A text screen for this pattern flags 19 rules, with false positives among them; two are in \texttt{test5}. We have not audited date roles or changed the evaluated dates. Where this happens, the key and the system are wrong in the same way, so the scores cannot show it.
+We also asked a language model (gpt-6-luna) to judge each cluster from titles, publication dates, CFR parts and abstract openings of up to 14 of its rules. Of the 100 \texttt{test5} clusters it calls 55 replacement chains, 33 series of separate temporary events (for example one-off drawbridge deviations or quota transfers) that do not replace each other, and 12 mixed; of the 6 clusters the CFR screen flags, it calls 5 mixed. Routed v2 scores 0.79 on chains, 0.83 on event series and 0.64 on mixed clusters with BM25 (0.69, 0.78, 0.66 dense); on mixed clusters it does not lead the router over baselines (0.65 BM25, 0.64 dense). For the 27 families of Section~\ref{sec:repair} the verdicts are 19, 7 and 1.
 
-\textbf{Finding 5 (RQ3).} Errors in cluster membership and date roles are invisible to a key built from the same fields. Finding them takes an audit against the rules themselves.
+\textbf{Date roles.} The effective date from the API appears somewhere in the DATES text for 3{,}649 of 3{,}650 rules; four rules whose API date conflicts with their own text were excluded. This checks occurrence, not role. In some inseason fishery actions the API's effective date is the date the action \emph{expires}: for example, 2021-02127 became applicable on 21 January 2021 and remained in effect through 1 September 2021, the date recorded as effective. A text screen for this pattern flags 19 rules, with false positives among them; two are in \texttt{test5}. A model (gpt-6-luna) then read every DATES statement without seeing the recorded date. Its start date differs from the API's for 20 of 885 \texttt{test5} rules (13 of 233 in the new families). Reading those 20 ourselves: 7 record the end of an action as its effective date; 7 are confirmation, delay or change notices that the key treats as versions; 3 involve retroactive applicability, where either date is defensible; and 3 are misreadings by the auditor or mixed actions. The audit also exposed 8 end dates that our reader gets wrong, for example a comment deadline read as the end of a rule. Applying the audited values for the 7 end-as-start rules and these 8 ends changes 11 of 1{,}252 gold answers and moves v2 from 0.780 to 0.777 (BM25; dense 0.715 to 0.710). Applying every audited start and end changes 79 gold answers, but that figure includes auditor errors (it drops the end of several one-day windows), so we do not rely on it. We have not changed the evaluated dates. Where this happens, the key and the system are wrong in the same way, so the scores cannot show it.
+
+\textbf{Finding 5 (RQ3).} Errors in cluster membership and date roles are invisible to a key built from the same fields. Finding them takes an audit against the rules themselves. The confirmed date errors move scores little; whether a title cluster is a replacement chain at all is the larger open question.
+
+\section{What Repairs the Language Failure}\label{sec:repair}
+
+\textbf{Setup.} A language model (gpt-6-luna) receives only the question and today's date and returns the intent, $t$ and $h$; the eligibility filter, gate and ordering of v2 are unchanged. As a cheaper alternative we rewrote the cue and regex rules. Both were developed on 180 model-written questions from dev families, then frozen. The model prompt was not changed after its development run, where it parsed every question correctly; one sentence in it, on words that merely describe a rule's subject, comes from the failure on the 120 questions of Section~\ref{sec:rewrite}, so results on those 120 are not independent of it. We wrote the plan before reading any test output. \texttt{NEW-A} has 180 new questions on \texttt{test5} families, none about a case among the 120. \texttt{NEW-B} has 177 questions on the 27 mined families never sampled into any batch, mostly fisheries and drawbridge rules. Each set has up to 30 one-date questions per intent and 60 with $t\neq h$, half with $h<t$. The writers are those of Section~\ref{sec:rewrite}; these are not human questions, and writers and parsers come from one vendor.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{\texttt{NEW-A}} & \multicolumn{2}{c}{\texttt{NEW-B}} \\
+System & BM25 & Dense & BM25 & Dense \\\midrule
+Router, regex & .52 & .57 & .47 & .58 \\
+v2, regex & .58 & .63 & .50 & .55 \\
+v2, repaired regex & .65 & .74 & .60 & .70 \\
+v2, model parser & .67 & .78 & .63 & .74 \\
+Router, model parser & .53 & .62 & .51 & .66 \\
+\midrule
+v2, true intent and dates & .67 & .78 & .64 & .75 \\
+LLM re-ranker, top 20 & .61 & -- & .60 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Top-1 on new model-written questions (Router: the router over B2/B3). Intent and both dates are parsed correctly for .48/.45 of \texttt{NEW-A}/\texttt{NEW-B} by the original regex, .94/.95 by the repaired one and 1.00/.99 by the model. The re-ranker here is gpt-6-luna (a cheaper model than in Table~\ref{tab:rewrite}) over BM25's top 20.}\label{tab:repair}
+\end{table}
+
+\textbf{Result.} The preregistered comparison, v2 with the model parser against v2 with the original regex on \texttt{NEW-B}, is $+.14$ [.08,.20] with BM25 and $+.19$ [.12,.25] dense (family-cluster bootstrap, 27 families; Table~\ref{tab:repair}). Without the 35 questions that copy more than three title words it is $+.12$ and $+.19$. \texttt{NEW-A} agrees ($+.09$, $+.14$). A stronger parsing model (gpt-6.2-sol) changes top-1 by at most 0.006. The repaired regex gets most of the way: the model parser leads it by $+.03$ [.01,.06] and $+.04$ [.02,.06] on \texttt{NEW-B}.
+
+\textbf{Does the second clock still matter?} Given the same model parse, v2 leads the router over single-clock baselines by $+.12$ [.06,.18] with BM25 and $+.09$ [.02,.15] dense on \texttt{NEW-B}. The lead is concentrated where $t\neq h$ ($+.20$ and $+.17$), above all when $h<t$ (BM25 0.70 against 0.27 on \texttt{NEW-B}), which no single-clock filter can express. On one-date questions it is smaller and not always distinguishable from zero ($+.08$ [.03,.13] and $+.04$ [$-.02$,.11] on \texttt{NEW-B}; $+.03$ [$-.02$,.07] and $+.04$ [$-.03$,.12] on the 120 earlier questions).
+
+\textbf{Against a re-ranker.} The gpt-6-luna re-ranker scores above v2 with the original regex on \texttt{NEW-B} (0.60 against 0.50, BM25) and is not distinguishable from v2 with the model parser (difference for v2 $+.03$ [$-.06$,.13]). It returns an inadmissible rule for 0.15 of questions, against 0.01 for the parsed filter.
+
+\textbf{What is left.} With the model parser, a wrong parse loses the answer in under 0.01 of questions. On \texttt{NEW-B} with BM25 the gate removes the gold rule in 0.18 of questions, the system answers when it should abstain in 0.10, and it picks the wrong family or abstains wrongly in 0.06 (dense: 0.12, 0.07, 0.06).
+
+\textbf{Finding 6 (RQ4).} Most of the language failure is in reading the question, and is repairable without changing the ranker. The explicit second clock then matters mainly when target and horizon differ.
+
+\textbf{Finding 7 (RQ4).} Once the question is read correctly, the remaining misses are in candidate selection: the gate and abstention.
 
 \section{Conclusion}
-Whether a rule applied and whether it could have been known are different questions, and rankers committed to one clock fail on the other. A system that picks the clock, filters by it and gates by relevance looks strong on template probes. In our tests that strength depended on the wording of the templates: a cue-based router failed on rewritten questions and a regex date parser on two-date questions, and a language-model re-ranker did much better on the rewrites. The labels cannot expose errors they share with the system. These findings concern one system, one document type and questions written by us or by models. Before a claim of temporal evidence retrieval is credible, we think a study needs questions written independently of the system, including ones where $t$ and $h$ differ; rule families audited for real replacement relations and date roles; and parser or router changes developed on separate data and tested once on new cases.
+Whether a rule applied and whether it could have been known are different questions, and rankers committed to one clock fail on the other. A system that picks the clock, filters by it and gates by relevance looks strong on template probes. In our tests that strength depended on the wording of the templates: a cue-based router failed on rewritten questions and a regex date parser on two-date questions, and a language-model re-ranker did much better on the rewrites. The labels cannot expose errors they share with the system. Letting a model read the intent and dates, developed on separate questions and tested once on new ones, removes most of that dependence and leaves the filter's value in questions whose two dates differ. These findings concern one system, one document type and questions written by us or by models. Before a claim of temporal evidence retrieval is credible, we think a study still needs questions written by people independently of the system, and rule families audited by people for real replacement relations and date roles.
 
 \section{Limitations}
 Effective dates come from metadata and some are really end dates, which makes the key and the systems wrong in the same way. Our labels come from the same dates and ordering rules that the system uses, so near-zero inadmissibility is by construction, the system is close to perfect once the family is known, and relevance is single-gold; the judge check agrees on 92\% of cases but the judges are language models, not human annotators, and may share biases with the system builder's assistant. Human-annotated, independently written queries and relevance judgments have not been reported; the rewritten questions and their labels come from language models. The end-of-validity reader mis-parses some statements, does not link delay or confirmation notices to the rules they modify, and treats ties between rules with the same date by a fixed convention.
 
-Queries are templates that quote the rule title. We evaluate BM25 and one small embedding model; larger retrievers and cross-encoders are untested, and the language-model re-ranker was run with one model on 240 cases. The test batch is dominated by fisheries and drawbridge rules. Publication time is only a proxy for knowledge time, and all data come from one jurisdiction and document type.
+Queries are templates that quote the rule title. We evaluate BM25 and one small embedding model; larger retrievers and cross-encoders are untested, and language-model re-rankers were run with one model each on 240 cases and on 357 new questions. The test batch is dominated by fisheries and drawbridge rules. Publication time is only a proxy for knowledge time, and all data come from one jurisdiction and document type.
 
-The intent router and date parser were developed on author-written queries, and the router transfers poorly to other wordings. The model-written, two-date and cluster analyses are post hoc. Families are title clusters that have not been audited by hand, and some join unrelated rules. Q-TIE and Re$^3$ are approximated, not reproduced. The pool size and gate width were chosen on dev after an error analysis, and the semantic-gate variant was designed after inspecting aggregate error categories on earlier splits. Random timestamp masking does not model systematic missingness.
+The intent router and date parser were developed on author-written queries, and the router transfers poorly to other wordings. The analyses of Section~\ref{sec:fail} are post hoc, as are the loss stages, the one-date and two-date breakdowns and the reading of audit disagreements in Section~\ref{sec:repair} and Section~\ref{sec:databreak}. Families are title clusters that have not been audited by people; some join unrelated rules, and a model judges many to be separate events. Q-TIE and Re$^3$ are approximated, not reproduced. The pool size and gate width were chosen on dev after an error analysis, and the semantic-gate variant was designed after inspecting aggregate error categories on earlier splits. Random timestamp masking does not model systematic missingness.
 
 \section*{Ethics Statement}
 The corpus consists of public-domain US government rules and contains no personal data. Reuse terms for any released resource should be confirmed.
@@ -212,5 +249,11 @@ The three analyses below were run before end dates were modelled, with a pool of
 \textbf{Missing dates.} Hiding 30\% of effective dates lowers top-1 from 0.87 to 0.71 and produces no inadmissible results when candidates are dropped. Imputing effective time from publication time adds 1 to 10 points of top-1 but returns inadmissible evidence for 5 to 55\% of queries.
 
 \textbf{Ordinary queries.} Applying a recency-ordered validity filter to topic-only queries drops nDCG@10 from 0.98 to 0.46. Treating them as current queries with the semantic gate keeps it at 0.92.
+
+\section{Ablation Figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/fig_ablation.pdf}
+\caption{Removing the router, eligibility or gate costs accuracy, and so does cutting the title (v2, BM25, \texttt{test5}). Ablations above the line, diagnostics below.}\label{fig:abl}
+\end{figure}
 
 \end{document}
