@@ -35,6 +35,13 @@ model re-ranker, top 20             0.606  0.067  0.592  0.667 0.600 | current 0
 
 ## v2 + model luna, where it loses: correct 0.672 | gold cut by gate 0.128 | gold not retrieved 0.106 | should abstain 0.056 | wrong family or abstained 0.039
 
+## by cluster verdict (model auditor)
+  chain  (84 questions, 39 families): v2 + regex 0.595 | v2 + model luna 0.714 | router over B2/B3 + model luna 0.524
+         chain only: v2 + model luna minus v2 + regex +0.119 [+0.054, +0.197]
+         chain only: v2 + model luna minus router over B2/B3 + model luna +0.190 [+0.078, +0.312]
+  events (65 questions, 25 families): v2 + regex 0.615 | v2 + model luna 0.692 | router over B2/B3 + model luna 0.523
+  mixed  (31 questions, 11 families): v2 + regex 0.452 | v2 + model luna 0.516 | router over B2/B3 + model luna 0.548
+
 ## sensitivity: only the 149 questions that break no writing rule
   B3 gated (regex dates)             0.443
   router over B2/B3 (regex)          0.503

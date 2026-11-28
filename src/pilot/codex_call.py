@@ -19,5 +19,5 @@ def call(path, prompt, model, effort="medium"):
             ans = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
         except Exception as e:
             print("FAILED", path, p.returncode, str(e)[:150], p.stderr[-400:]); return False
-    json.dump({"answers": ans, "model": model, "effort": effort, "raw": raw, "prompt_chars": len(prompt)}, open(path, "w"), indent=1)
+    json.dump({"answers": ans, "model": model, "effort": effort, "raw": raw, "prompt_chars": len(prompt), "prompt": prompt}, open(path, "w"), indent=1)
     return True

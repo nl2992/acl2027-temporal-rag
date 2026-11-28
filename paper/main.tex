@@ -106,16 +106,12 @@ Router over B2/B3 + gate & .67 & .15 & .62 & .13 \\
 \section{What Holds on Templates}\label{sec:template}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.86\textwidth]{figures/fig_overall.pdf}
+\includegraphics[width=.9\textwidth]{figures/fig_overall.pdf}
 \caption{On templates, routed eligibility leads every baseline (\texttt{test5}). Hatched bars use a semantic gate. The dashed line is the top-1 of a system that always abstains.}\label{fig:overall}
 \end{figure*}
 
 \textbf{Main result.} Routed v2 reaches 0.78 top-1 with BM25 and 0.71 with the dense scorer (Table~\ref{tab:main}, Figure~\ref{fig:overall}). The strongest single baseline is the gated validity filter, at 0.50 and 0.47; the gain over it is $+.28$ [.25,.31] with BM25 and $+.24$ [.21,.28] dense (family-cluster bootstrap, 100 families). The stronger control lets our router choose, for each routed intent, between the gated validity filter and the gated publication cutoff (choice made on dev); it reaches 0.67 and 0.62, so switching clocks accounts for much of the gain. Routed v2 is ahead of it by $+.11$ [.06,.16] and $+.10$ [.05,.15], mainly on valid-known queries, which neither baseline expresses. Over requiring both clocks without a router the gain is $+.33$ [.30,.36] and $+.30$ [.27,.33], and over $\lambda$-weighting (v1) it is $+.22$ [.16,.30] and $+.23$ [.14,.31]. Adding the gate raises B3 from 0.38 to 0.50 with BM25, with the pool size chosen on dev in both cases.
 
-\begin{figure*}[t]\centering
-\includegraphics[width=.8\textwidth]{figures/fig_by_intent.pdf}
-\caption{A single-clock baseline does well on the intent it models and fails on another (top-1 by intent, \texttt{test5}).}\label{fig:intent}
-\end{figure*}
 
 \textbf{By intent.} Figure~\ref{fig:intent} shows that routed v2 does not beat a gated single-clock baseline on that baseline's own intent by any large margin. With BM25 the gated validity filter equals v2 on valid-at (both 0.81), and the gated publication cutoff is better on known-at (0.88 against 0.81). On current queries the gated validity filter is also better (0.77 against 0.68), mainly because the router sends a current query whose title contains a year to a dated intent; with the intent given, v2 scores 0.78. What neither single baseline can do is serve both kinds of question: the filter scores 0.00 on known-at and the cutoff 0.01 on valid-at.
 
@@ -193,7 +189,7 @@ We also asked a language model (gpt-6-luna) to judge each cluster from titles, p
 
 \section{What Repairs the Language Failure}\label{sec:repair}
 
-\textbf{Setup.} A language model (gpt-6-luna) receives only the question and today's date and returns the intent, $t$ and $h$; the eligibility filter, gate and ordering of v2 are unchanged. As a cheaper alternative we rewrote the cue and regex rules. Both were developed on 180 model-written questions from dev families, then frozen. The model prompt was not changed after its development run, where it parsed every question correctly; one sentence in it, on words that merely describe a rule's subject, comes from the failure on the 120 questions of Section~\ref{sec:rewrite}, so results on those 120 are not independent of it. We wrote the plan before reading any test output. \texttt{NEW-A} has 180 new questions on \texttt{test5} families, none about a case among the 120. \texttt{NEW-B} has 177 questions on the 27 mined families never sampled into any batch, mostly fisheries and drawbridge rules. Each set has up to 30 one-date questions per intent and 60 with $t\neq h$, half with $h<t$. The writers are those of Section~\ref{sec:rewrite}; these are not human questions, and writers and parsers come from one vendor.
+\textbf{Setup.} A language model (gpt-6-luna) receives only the question and today's date and returns the intent, $t$ and $h$; the eligibility filter, gate and ordering of v2 are unchanged. As a cheaper alternative we rewrote the cue and regex rules. Both were developed on 180 model-written questions from dev families, then frozen. The model prompt was not changed after its development run, where it parsed every question correctly; one sentence in it, on words that merely describe a rule's subject, comes from the failure on the 120 questions of Section~\ref{sec:rewrite}, so results on those 120 are not independent of it. We wrote the plan before reading any test output. \texttt{NEW-A} has 180 new questions on \texttt{test5} families, none about a case among the 120. \texttt{NEW-B} has 177 questions on the 27 mined families never sampled into any batch, mostly fisheries and drawbridge rules. Each set has up to 30 one-date questions per intent and 60 with $t\neq h$, half with $h<t$; \texttt{NEW-B} has 27 current questions, one per family, hence 177 and not 180. The writers are those of Section~\ref{sec:rewrite}; these are not human questions, and writers and parsers come from one vendor.
 
 \begin{table}[t]\centering\small
 \setlength{\tabcolsep}{2.5pt}
@@ -218,6 +214,8 @@ LLM re-ranker, top 20 & .61 & -- & .60 & -- \\
 \textbf{Does the second clock still matter?} Given the same model parse, v2 leads the router over single-clock baselines by $+.12$ [.06,.18] with BM25 and $+.09$ [.02,.15] dense on \texttt{NEW-B}. The lead is concentrated where $t\neq h$ ($+.20$ and $+.17$), above all when $h<t$ (BM25 0.70 against 0.27 on \texttt{NEW-B}), which no single-clock filter can express. On one-date questions it is smaller and not always distinguishable from zero ($+.08$ [.03,.13] and $+.04$ [$-.02$,.11] on \texttt{NEW-B}; $+.03$ [$-.02$,.07] and $+.04$ [$-.03$,.12] on the 120 earlier questions).
 
 \textbf{Against a re-ranker.} The gpt-6-luna re-ranker scores above v2 with the original regex on \texttt{NEW-B} (0.60 against 0.50, BM25) and is not distinguishable from v2 with the model parser (difference for v2 $+.03$ [$-.06$,.13]). It returns an inadmissible rule for 0.15 of questions, against 0.01 for the parsed filter.
+
+\textbf{Replacement chains only.} On the clusters the auditor of Section~\ref{sec:databreak} judges to be chains (84 \texttt{NEW-A} and 124 \texttt{NEW-B} questions; post hoc), the model parser still leads the original regex by $+.12$ to $+.20$ and the router with the same parse by $+.10$ to $+.19$, with every interval above zero. On the chains among the 120 earlier one-date questions it does not lead that router (difference $.00$ BM25, $-.02$ dense).
 
 \textbf{What is left.} With the model parser, a wrong parse loses the answer in under 0.01 of questions. On \texttt{NEW-B} with BM25 the gate removes the gold rule in 0.18 of questions, the system answers when it should abstain in 0.10, and it picks the wrong family or abstains wrongly in 0.06 (dense: 0.12, 0.07, 0.06).
 
@@ -250,7 +248,12 @@ The three analyses below were run before end dates were modelled, with a pool of
 
 \textbf{Ordinary queries.} Applying a recency-ordered validity filter to topic-only queries drops nDCG@10 from 0.98 to 0.46. Treating them as current queries with the semantic gate keeps it at 0.92.
 
-\section{Ablation Figure}
+\section{Additional Figures}
+\begin{figure*}[t]\centering
+\includegraphics[width=.74\textwidth]{figures/fig_by_intent.pdf}
+\caption{A single-clock baseline does well on the intent it models and fails on another (top-1 by intent, \texttt{test5}).}\label{fig:intent}
+\end{figure*}
+
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{figures/fig_ablation.pdf}
 \caption{Removing the router, eligibility or gate costs accuracy, and so does cutting the title (v2, BM25, \texttt{test5}). Ablations above the line, diagnostics below.}\label{fig:abl}

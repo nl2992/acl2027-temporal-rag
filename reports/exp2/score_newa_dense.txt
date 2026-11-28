@@ -33,6 +33,13 @@ v2, true intent and dates           0.778  0.000  0.750  0.800 0.867 | current 0
 
 ## v2 + model luna, where it loses: correct 0.778 | gold cut by gate 0.133 | wrong family or abstained 0.050 | should abstain 0.033 | gold not retrieved 0.006
 
+## by cluster verdict (model auditor)
+  chain  (84 questions, 39 families): v2 + regex 0.595 | v2 + model luna 0.762 | router over B2/B3 + model luna 0.631
+         chain only: v2 + model luna minus v2 + regex +0.167 [+0.103, +0.237]
+         chain only: v2 + model luna minus router over B2/B3 + model luna +0.131 [+0.022, +0.245]
+  events (65 questions, 25 families): v2 + regex 0.677 | v2 + model luna 0.831 | router over B2/B3 + model luna 0.585
+  mixed  (31 questions, 11 families): v2 + regex 0.645 | v2 + model luna 0.710 | router over B2/B3 + model luna 0.645
+
 ## sensitivity: only the 149 questions that break no writing rule
   B3 gated (regex dates)             0.503
   router over B2/B3 (regex)          0.557

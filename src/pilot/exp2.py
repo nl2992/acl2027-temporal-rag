@@ -224,6 +224,19 @@ def score():
             elif C[top]["family"] != CASE[i]["family"] if top in C else True: stage["wrong family or abstained"] += 1
             else: stage["wrong version of right family"] += 1
         print("\n## v2 + model luna, where it loses: " + " | ".join(f"{k} {v / len(ids):.3f}" for k, v in stage.most_common()))
+    if os.path.exists(f"{OUT}/audit_chains.json") and "v2 + model luna" in hit:   # post hoc: by the cluster auditor's verdict
+        V = {f: (v or {}).get("verdict", "?") for f, v in json.load(open(f"{OUT}/audit_chains.json")).items()}
+        print("\n## by cluster verdict (model auditor)")
+        whole = ids[:]
+        for k in ("chain", "events", "mixed"):
+            ids[:] = [i for i in whole if V.get(CASE[i]["family"]) == k]
+            if not ids: continue
+            print(f"  {k:6} ({len(ids)} questions, {len({CASE[i]['family'] for i in ids})} families): " + " | ".join(
+                f"{n} {st.mean(hit[n][i] for i in ids):.3f}" for n in ("v2 + regex", "v2 + model luna", "router over B2/B3 + model luna")))
+            if k == "chain":
+                for other in ("v2 + regex", "router over B2/B3 + model luna"):
+                    print(f"         chain only: v2 + model luna minus {other} %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", other))
+        ids[:] = whole
     if SET != "old":   # sensitivity: drop questions that still break a writing rule
         keep = {r["case_id"] for r in csv.DictReader(open(f"{QDIR}/q_{SET}.csv")) if not r["rule_broken"]}
         print(f"\n## sensitivity: only the {len(keep)} questions that break no writing rule")

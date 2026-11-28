@@ -31,3 +31,10 @@ v2, true intent and dates           0.742  0.000  0.742    -     -   | current 0
   one-date only (120): minus router over B2/B3 + model luna +0.042 [-0.025, +0.115]
 
 ## v2 + model luna, where it loses: correct 0.742 | gold cut by gate 0.142 | wrong family or abstained 0.067 | should abstain 0.042 | parse wrong 0.008
+
+## by cluster verdict (model auditor)
+  chain  (66 questions, 43 families): v2 + regex 0.561 | v2 + model luna 0.742 | router over B2/B3 + model luna 0.758
+         chain only: v2 + model luna minus v2 + regex +0.182 [+0.091, +0.286]
+         chain only: v2 + model luna minus router over B2/B3 + model luna -0.015 [-0.069, +0.032]
+  events (38 questions, 21 families): v2 + regex 0.658 | v2 + model luna 0.842 | router over B2/B3 + model luna 0.632
+  mixed  (16 questions, 11 families): v2 + regex 0.375 | v2 + model luna 0.500 | router over B2/B3 + model luna 0.625
