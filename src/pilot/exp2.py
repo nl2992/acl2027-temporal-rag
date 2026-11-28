@@ -121,7 +121,7 @@ def as_inputs(p):
 def rerank_ids(q):
     ids = list(pool(q, 20)[0]); random.Random(q + "top20").shuffle(ids); return ids
 
-def rerank():
+def rerank(tag=None, model=None):
     q = questions(); items = sorted(q)
     def block(i):
         lines = [f"### case {i}", f"question: {q[i]}", "candidates:"]
@@ -129,10 +129,13 @@ def rerank():
             d = C[d_]
             lines.append(f"- id {d_} | {d['title'][:160]} | published {d['publication_date']} | effective {d['effective_on']} | DATES: {' '.join((d.get('dates_text') or '').split())[:200]}")
         return "\n".join(lines)
-    calls(f"rerank_{SET}", RERANKER, items, 8, lambda ids: SYSTEM + "\n\n" + "\n\n".join(map(block, ids)))
+    calls(tag or f"rerank_{SET}", model or RERANKER, items, 8, lambda ids: SYSTEM + "\n\n" + "\n\n".join(map(block, ids)))
 
 CFG = {"B2": (100, 1.5), "B3": (50, 1.5)}                      # dev-chosen earlier (router_switch.py)
 SW = {"current": "B3", "valid_at": "B3", "known_at": "B2", "valid_known": "B3"}
+
+def rerank61():   # added after review round 2: the stronger re-ranker model of Table 3, same prompt
+    rerank(f"rr61_{SET}", "gpt-6.1-sol")
 
 def score():
     items = draw(); q = questions(); K, DL = FROZEN
@@ -172,6 +175,10 @@ def score():
     for f in sorted(os.listdir(RAW)):
         if f.startswith(f"rerank_{SET}_") and f.endswith(".json"): rr.update(json.load(open(f"{RAW}/{f}"))["answers"])
     if rr and not DENSE: SYS["model re-ranker, top 20"] = lambda i: str(rr.get(i, "?"))
+    big = {}
+    for f in sorted(os.listdir(RAW)):
+        if f.startswith(f"rr61_{SET}_") and f.endswith(".json"): big.update(json.load(open(f"{RAW}/{f}"))["answers"])
+    if big and not DENSE: SYS["model re-ranker gpt-6.1-sol"] = lambda i: str(big.get(i, "?"))
     scorer = "bge-small-en-v1.5" if DENSE else "BM25"
     print(f"set {SET} | scorer {scorer} | {len(ids)} questions, {len({CASE[i]['family'] for i in ids})} families | model-written, not human data")
     print("gold NONE:", sum(GOLD[id(CASE[i])] == "NONE" for i in ids), "| groups:", dict(collections.Counter(group.values())))
@@ -224,6 +231,12 @@ def score():
             elif C[top]["family"] != CASE[i]["family"] if top in C else True: stage["wrong family or abstained"] += 1
             else: stage["wrong version of right family"] += 1
         print("\n## v2 + model luna, where it loses: " + " | ".join(f"{k} {v / len(ids):.3f}" for k, v in stage.most_common()))
+    if "model re-ranker gpt-6.1-sol" in hit:   # gpt-6.1-sol also wrote half the questions
+        W = {r["case_id"]: r["writer"] for r in csv.DictReader(open(f"{QDIR}/q_{SET}.csv"))}
+        print("\n## by question writer")
+        for w in sorted(set(W.values())):
+            v = [i for i in ids if W[i] == w]
+            print(f"  written by {w:14} ({len(v)}): " + " | ".join(f"{n} {st.mean(hit[n][i] for i in v):.3f}" for n in ("v2 + model luna", "model re-ranker, top 20", "model re-ranker gpt-6.1-sol")))
     if os.path.exists(f"{OUT}/audit_chains.json") and "v2 + model luna" in hit:   # post hoc: by the cluster auditor's verdict
         V = {f: (v or {}).get("verdict", "?") for f, v in json.load(open(f"{OUT}/audit_chains.json")).items()}
         print("\n## by cluster verdict (model auditor)")
@@ -245,4 +258,4 @@ def score():
             ids[:] = [i for i in ids if i in keep]
             print("  v2 + model luna minus v2 + regex %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", "v2 + regex"))
 
-{"write": write, "parse": parse, "rerank": rerank, "score": score}[STAGE]()
+{"write": write, "parse": parse, "rerank": rerank, "rerank61": rerank61, "score": score}[STAGE]()
