@@ -58,6 +58,16 @@ def chains():
     ans = run_calls("audit_chains", sorted(GIDS), 8, lambda gs: CHAINS + "\n\n" + "\n\n".join(map(block, gs)))
     json.dump({GIDS[g]: ans.get(g) for g in GIDS}, open(f"{OUT}/audit_chains.json", "w"), indent=1)
 
+# Categories of the 20 test5 rules where the auditor's start differs from the recorded date: the project assistant's own reading of
+# the DATES statements (not a human audit).  A: the recorded date is the end of the action.  B: retroactive applicability or actual notice,
+# so which date counts is a choice.  C: confirmation, delay or change notice for another rule.  D: auditor misread or mixed-action statement.
+CATS = {"A": "2013-03847 2014-05546 2015-00593 2015-19377 2016-02777 2021-02127 2022-01530", "B": "2013-03202 2014-00906 2015-02492",
+        "C": "2013-27381 2014-13524 2015-27369 2017-20050 2023-05361 2017-10474 2015-12734", "D": "2017-02587 2016-09681 2018-04397"}
+
+# End dates where the project's regex reader is wrong on the assistant's reading and the auditor right: a comment deadline, a later season
+# or a phase-in or change date read as the end of the rule.
+END_ERR = "2016-16190 2016-15168 2013-29059 2011-33849 2016-09907 2017-09096 2025-04126 2015-12734"
+
 def score():
     def d(x):
         try: return D(str(x)[:10])
@@ -94,6 +104,10 @@ def score():
     aend = {i: d(A[i].get("end")) for i in aeff}
     new_eff = lambda i: aeff.get(i) or old_eff(i)
     new_vto = lambda i: aend[i] if i in aeff else old_vto(i)
+    got = {i for i in aeff if aeff[i] != old_eff(i)}
+    listed = {i for v in CATS.values() for i in v.split()}
+    assert got == listed, ("categories do not match the audit", got ^ listed)
+    print("\ndisagreements by category (assistant's reading): " + ", ".join(f"{k} {len(v.split())}" for k, v in CATS.items()))
     def use(e, v):
         common.eff, common.vto = e, v
         globals()["eff"] = e
@@ -106,5 +120,31 @@ def score():
         use(new_eff, new_vto); r1 = [fn(c) for c in test]; use(old_eff, old_vto)
         hit = lambda r, g: st.mean(((not x) if g[id(c)] == "NONE" else bool(x) and x[0] == g[id(c)]) for x, c in zip(r, test))
         print(f"  {name:26} frozen labels {hit(r0, base_gold):.3f} | audited labels: system on recorded dates {hit(r0, newg):.3f}, system on audited dates {hit(r1, newg):.3f}")
+    print("\n## partial rescoring: only some audited values applied, to labels and system alike (changed gold; top-1)")
+    A_ids = set(CATS["A"].split()); AC = A_ids | set(CATS["C"].split())
+    for label, ids_, ends in (("A only (end recorded as start)", A_ids, True), ("A and C (adds notices)", AC, True), ("all 20 starts, ends as before", got, False)):
+        e2 = lambda i, s_=ids_: aeff[i] if i in s_ else old_eff(i)
+        v2_ = (lambda i, s_=ids_: aend[i] if i in s_ else old_vto(i)) if ends else old_vto
+        use(e2, v2_); g2 = {id(c): gold(c) for c in test}; rs = {n: [f(c) for c in test] for n, f in SYS.items()}; use(old_eff, old_vto)
+        acc = {n: st.mean(((not x) if g2[id(c)] == "NONE" else bool(x) and x[0] == g2[id(c)]) for x, c in zip(r, test)) for n, r in rs.items()}
+        print(f"  {label:34} changed {sum(g2[id(c)] != base_gold[id(c)] for c in test):3d} | " + " | ".join(f"{n} {a:.3f}" for n, a in acc.items()))
+    E_ids = set(END_ERR.split())
+    for label, starts in (("end errors only (comment dates etc.)", set()), ("A starts plus end errors", A_ids)):
+        e2 = lambda i, s_=starts: aeff[i] if i in s_ else old_eff(i)
+        v2_ = lambda i, s_=starts: aend[i] if i in s_ | E_ids else old_vto(i)
+        use(e2, v2_); g2 = {id(c): gold(c) for c in test}; rs = {n: [f(c) for c in test] for n, f in SYS.items()}; use(old_eff, old_vto)
+        acc = {n: st.mean(((not x) if g2[id(c)] == "NONE" else bool(x) and x[0] == g2[id(c)]) for x, c in zip(r, test)) for n, r in rs.items()}
+        print(f"  {label:34} changed {sum(g2[id(c)] != base_gold[id(c)] for c in test):3d} | " + " | ".join(f"{n} {a:.3f}" for n, a in acc.items()))
+    def screen(f):   # the CFR-part screen of review_fixes.py
+        groups = []
+        for i in FAMS[f]:
+            r = ALL[i].get("cfr_references"); r = ast.literal_eval(r) if isinstance(r, str) else r or []
+            q = {(str(x.get("title")), str(x.get("part"))) for x in r if str(x.get("part")) != "None"}
+            if not q: continue
+            for g in [g for g in groups if g & q]: q |= g; groups.remove(g)
+            groups.append(q)
+        return len(groups) > 1
+    flagged = [f for f in s5 if screen(f)]
+    print(f"\n## CFR-part screen against auditor, test5: flagged {len(flagged)}; auditor verdicts on them {dict(collections.Counter(V[f] for f in flagged))}")
 
 {"dates": dates, "chains": chains, "score": score}[STAGE]()

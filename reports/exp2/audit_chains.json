@@ -1,0 +1,510 @@
+{
+ "# civil monetary penalty inflation adjustments": {
+  "verdict": "chain",
+  "note": "Annual inflation adjustments update the same ONRR penalty amounts."
+ },
+ "# quadrennial regulatory review": {
+  "verdict": "chain",
+  "note": "Related actions carry out and revise the same 2014 broadcast ownership review."
+ },
+ "adjustment of civil monetary penalty amounts for #": {
+  "verdict": "chain",
+  "note": "Annual inflation adjustments update the same HUD penalty amounts."
+ },
+ "adoption and foster care analysis and reporting system": {
+  "verdict": "chain",
+  "note": "Each action revises or delays the same AFCARS reporting requirements."
+ },
+ "annual civil monetary penalties inflation adjustment": {
+  "verdict": "mixed",
+  "note": "Annual penalty updates cover two separate agencies and regulatory programs."
+ },
+ "atlantic highly migratory species # atlantic shark commercial fishing season": {
+  "verdict": "chain",
+  "note": "Annual rules set quotas and opening dates for the same shark fisheries."
+ },
+ "atlantic highly migratory species # atlantic shark commercial fishing year": {
+  "verdict": "chain",
+  "note": "Annual rules adjust quotas and dates for the same Atlantic shark fisheries."
+ },
+ "atlantic highly migratory species atlantic bluefin tuna fisheries closure of the general category october through november fishery for #": {
+  "verdict": "events",
+  "note": "Each rule closes the same seasonal fishery for a separate year."
+ },
+ "atlantic highly migratory species atlantic bluefin tuna fisheries general category fishery": {
+  "verdict": "chain",
+  "note": "Recurring annual bluefin quota closures and adjustments for the same General category fishery."
+ },
+ "atlantic highly migratory species north and south atlantic # commercial swordfish quotas": {
+  "verdict": "chain",
+  "note": "Annual quota adjustments update the same North and South Atlantic swordfish programme."
+ },
+ "atlantic highly migratory species north atlantic swordfish fishery": {
+  "verdict": "chain",
+  "note": "Successive seasonal retention-limit adjustments govern the same North Atlantic swordfish fishery."
+ },
+ "avocados grown in south florida and imported avocados change in maturity requirements": {
+  "verdict": "chain",
+  "note": "Rules successively revise maturity requirements for South Florida and imported avocados."
+ },
+ "avocados grown in south florida increased assessment rate": {
+  "verdict": "chain",
+  "note": "Each rule updates the ongoing assessment rate for the same Florida avocado programme."
+ },
+ "black stem rust additions of rust resistant species and varieties": {
+  "verdict": "chain",
+  "note": "Successive additions update the same black stem rust resistant-variety lists."
+ },
+ "cellular service including changes in licensing of unserved area": {
+  "verdict": "mixed",
+  "note": "The group combines distinct cellular rulemakings and their separate information-collection approvals."
+ },
+ "civil monetary penalty inflation adjustment rule": {
+  "verdict": "mixed",
+  "note": "Penalty adjustments cover distinct statutes and regulatory parts; they do not form one series."
+ },
+ "civil penalties inflation adjustments": {
+  "verdict": "mixed",
+  "note": "Different agencies and statutes; only the NAGPRA penalties recur annually."
+ },
+ "cotton board rules and regulations adjusting supplemental assessment on imports # amendments": {
+  "verdict": "chain",
+  "note": "Annual amendments update the same cotton import assessment; 2026 withdraws the 2025 rule."
+ },
+ "drawbridge operation regulation atlantic intracoastal waterway aiww wrightsville beach nc and northeast cape fear river wilmington nc": {
+  "verdict": "events",
+  "note": "Repeated temporary deviations affect the same two bridges for separate occasions."
+ },
+ "drawbridge operation regulation atlantic intracoastal waterway wrightsville beach nc": {
+  "verdict": "events",
+  "note": "Separate temporary deviations accommodate different events at the same bridge."
+ },
+ "drawbridge operation regulation china basin san francisco ca": {
+  "verdict": "events",
+  "note": "Separate temporary deviations support distinct events at the same drawbridge."
+ },
+ "drawbridge operation regulation des allemands bayou des allemands la": {
+  "verdict": "events",
+  "note": "Separate temporary deviations affect the same bridge; one modifies another\u2019s dates."
+ },
+ "drawbridge operation regulation elizabeth river eastern branch norfolk va": {
+  "verdict": "mixed",
+  "note": "Covers distinct Berkley and railroad bridges, with separate rules and deviations."
+ },
+ "drawbridge operation regulation grassy sound channel middle township nj": {
+  "verdict": "events",
+  "note": "Recurring temporary deviations accommodate separate events at the same bridge."
+ },
+ "drawbridge operation regulation gulf intracoastal waterway galveston tx": {
+  "verdict": "events",
+  "note": "Repeated temporary deviations for the same bridge; each addresses a separate occasion."
+ },
+ "drawbridge operation regulation hood canal port gamble wa": {
+  "verdict": "events",
+  "note": "Separate temporary construction deviations for the same Hood Canal bridge."
+ },
+ "drawbridge operation regulation inner harbor navigation canal new orleans la": {
+  "verdict": "mixed",
+  "note": "Includes separate bridges on the canal, including Almonaster, Seabrook, and Danziger."
+ },
+ "drawbridge operation regulation inner harbor navigational canal new orleans la": {
+  "verdict": "mixed",
+  "note": "Covers Danziger, Seabrook, and St. Claude bridges."
+ },
+ "drawbridge operation regulation isle of wight sinepuxent bay ocean city md": {
+  "verdict": "events",
+  "note": "Recurring temporary deviations for the same US 50 bridge and local events."
+ },
+ "drawbridge operation regulation lake washington ship canal seattle wa": {
+  "verdict": "mixed",
+  "note": "Includes multiple canal bridges and unrelated temporary traffic or maintenance actions."
+ },
+ "drawbridge operation regulation narrow bay suffolk county ny": {
+  "verdict": "events",
+  "note": "Separate temporary event deviations for the same Smith Point Bridge."
+ },
+ "drawbridge operation regulation new river fort lauderdale fl": {
+  "verdict": "chain",
+  "note": "Successive schedule changes and tests concern the same FEC railroad bridge."
+ },
+ "drawbridge operation regulation northeast cape fear river wilmington nc": {
+  "verdict": "events",
+  "note": "Temporary deviations recur at the same river, but involve separate bridge work or events."
+ },
+ "drawbridge operation regulation sacramento river isleton ca": {
+  "verdict": "events",
+  "note": "Separate temporary deviations for work and a tour at the same bridge."
+ },
+ "drawbridge operation regulation sacramento river sacramento ca": {
+  "verdict": "events",
+  "note": "Recurring one-time deviations for community events at the same bridge."
+ },
+ "drawbridge operation regulation upper mississippi river rock island il": {
+  "verdict": "events",
+  "note": "Separate temporary deviations for events and repairs at the same bridge."
+ },
+ "empowering broadband consumers through transparency": {
+  "verdict": "chain",
+  "note": "Later FCC orders revise, clarify, and set compliance dates for the same broadband label rules."
+ },
+ "examinations of working places in metal and nonmetal mines": {
+  "verdict": "chain",
+  "note": "Later actions delay, amend, and reinstate the same mine examination rule."
+ },
+ "federal awarding agency regulatory implementation of office of management and budget s uniform administrative requirements cost principles and audit requirements for federal awards": {
+  "verdict": "chain",
+  "note": "Agency rules adopt the same 2014 Uniform Guidance implementation."
+ },
+ "fee schedules fee recovery for fiscal year #": {
+  "verdict": "chain",
+  "note": "Annual NRC fee updates, including a correction, apply to the same fee program."
+ },
+ "fees": {
+  "verdict": "mixed",
+  "note": "Copyright Office and NARA fees cover different services and rules."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic coastal migratory pelagic resources in the gulf of mexico and atlantic region framework amendment #": {
+  "verdict": "chain",
+  "note": "Framework amendments successively update the same coastal pelagic fishery plan."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic coastal migratory pelagic resources of the gulf of mexico and south atlantic trip limit increase": {
+  "verdict": "events",
+  "note": "Each annual king mackerel trip limit is a separate seasonal action."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic reef fish fishery of the gulf of mexico # recreational fishing seasons for red snapper in the gulf of mexico": {
+  "verdict": "events",
+  "note": "Each document announces a separate annual red snapper season."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic reef fish fishery of the gulf of mexico # red snapper private angling component closure in federal waters off texas": {
+  "verdict": "events",
+  "note": "Each document announces a separate season's Texas closure."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic reef fish fishery of the gulf of mexico amendment #": {
+  "verdict": "chain",
+  "note": "Numbered amendments successively update the same Gulf reef fish plan."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic reef fish fishery of the gulf of mexico red snapper management measures": {
+  "verdict": "chain",
+  "note": "Actions successively revise red snapper management measures in the same fishery."
+ },
+ "fisheries of the caribbean gulf of mexico and south atlantic snapper grouper fishery off the southern atlantic states regulatory amendment #": {
+  "verdict": "chain",
+  "note": "Regulatory amendments successively update the same South Atlantic snapper-grouper plan."
+ },
+ "fisheries of the exclusive economic zone off alaska atka mackerel in the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Repeated seasonal closures and openings vary by district and fishery sector."
+ },
+ "fisheries of the exclusive economic zone off alaska big skate in the central regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Annual retention prohibitions apply to the same big skate TAC area."
+ },
+ "fisheries of the exclusive economic zone off alaska chinook salmon prohibited species catch limits in the gulf of alaska": {
+  "verdict": "events",
+  "note": "Each notice makes a distinct inseason Chinook limit reapportionment."
+ },
+ "fisheries of the exclusive economic zone off alaska dusky rockfish in the west yakutat district of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Annual TAC closures recur for the same species and district."
+ },
+ "fisheries of the exclusive economic zone off alaska exchange of flatfish in the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Each notice exchanges quota reserves for specific allocations and years."
+ },
+ "fisheries of the exclusive economic zone off alaska inseason adjustment to the # gulf of alaska pollock and pacific cod total allowable catch amounts": {
+  "verdict": "chain",
+  "note": "Recurring annual corrections adjust the same Gulf pollock and cod TACs."
+ },
+ "fisheries of the exclusive economic zone off alaska inseason adjustment to the # gulf of alaska pollock seasonal apportionments": {
+  "verdict": "events",
+  "note": "Separate seasonal reapportionments occur within and across fishing years."
+ },
+ "fisheries of the exclusive economic zone off alaska northern rockfish in the western regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Annual TAC closures recur for northern rockfish in the same area."
+ },
+ "fisheries of the exclusive economic zone off alaska other flatfish in the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Recurring BSAI other-flatfish TAC actions update as annual limits are reached."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels greater than or equal to # feet # # meters length overall using pot gear in the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Same BSAI Pacific cod fleet and gear; annual directed-fishing closures."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels greater than or equal to # feet length overall using pot gear in the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Same BSAI Pacific cod fleet and gear; recurring annual closures."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels less than # feet # # meters length overall using hook and line or pot gear in the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Same BSAI Pacific cod fleet, size class, and gear; recurring closures."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels less than # feet length overall using hook and line gear in the central regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Same GOA fleet, size class, gear, and area; seasonal TAC actions recur."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels using hook and line gear in the western regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Same GOA fleet, gear, and area; annual and seasonal TAC actions recur."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by catcher vessels using trawl gear in the western regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Same GOA fleet, gear, and area; recurring A-season TAC actions."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by hook and line catcher processors in the western regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Same GOA hook-and-line catcher/processors; recurring allowance closures."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by pot catcher processors in the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Separate seasonal closures as each year's catch apportionment is reached."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by trawl catcher vessels in the central regulatory area of the gulf of alaska": {
+  "verdict": "events",
+  "note": "Separate seasonal closures for each year's Central Area catch allowance."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by trawl catcher vessels in the western regulatory area of the gulf of alaska": {
+  "verdict": "events",
+  "note": "Each notice closes fishing for that year's Western Area allocation."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod by vessels using pot gear in the western regulatory area of the gulf of alaska": {
+  "verdict": "events",
+  "note": "Separate annual closures as each year's Western Area allocation is reached."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod in the aleutian islands subarea of the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Each notice is a distinct closure tied to that year's Aleutian Islands quota."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific cod in the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Distinct openings for different sectors and allocations, recurring across fishing seasons."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific ocean perch in the bering sea subarea of the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Annual openings or closures respond to that year's perch quota status."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific ocean perch in the central aleutian district of the bering sea and aleutian islands management area": {
+  "verdict": "events",
+  "note": "Each notice separately closes fishing upon reaching its year's district allocation."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific ocean perch in the west yakutat district of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Annual TAC closures recur for the same perch stock and district."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific ocean perch in the western aleutian district of the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Recurring annual closures cover the same stock, district, and fishery."
+ },
+ "fisheries of the exclusive economic zone off alaska pacific ocean perch in the western regulatory area of the gulf of alaska": {
+  "verdict": "chain",
+  "note": "Annual TAC closures recur; retention bans are follow-up closures within each year."
+ },
+ "fisheries of the exclusive economic zone off alaska sablefish in the bering sea subarea of the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Annual sablefish catch-limit closures recur for the same area and gear."
+ },
+ "fisheries of the exclusive economic zone off alaska sablefish managed under the individual fishing quota program": {
+  "verdict": "chain",
+  "note": "The IFQ/CDQ sablefish season is reopened on an annual schedule."
+ },
+ "fisheries of the exclusive economic zone off alaska yellowfin sole for vessels participating in the bsai trawl limited access fishery in the bering sea and aleutian islands management area": {
+  "verdict": "chain",
+  "note": "Annual yellowfin sole allocation closures recur for the same fishery."
+ },
+ "fisheries of the northeastern united states atlantic bluefish fishery quota transfer": {
+  "verdict": "events",
+  "note": "Each notice approves a distinct state quota transfer."
+ },
+ "fisheries of the northeastern united states atlantic herring fishery # management area # possession limit adjustment": {
+  "verdict": "chain",
+  "note": "Area 3 possession-limit adjustments recur under the same catch threshold."
+ },
+ "fisheries of the northeastern united states atlantic herring fishery # management area #a possession limit adjustment": {
+  "verdict": "chain",
+  "note": "Annual possession-limit updates for the same herring area."
+ },
+ "fisheries of the northeastern united states atlantic mackerel squid and butterfish fisheries specifications and management measures": {
+  "verdict": "chain",
+  "note": "Recurring specifications and measures update the same fisheries plan."
+ },
+ "fisheries of the northeastern united states framework adjustment # to the atlantic sea scallop fishery management plan": {
+  "verdict": "chain",
+  "note": "Successive scallop frameworks reset specifications and management measures."
+ },
+ "fisheries of the northeastern united states monkfish framework adjustment #": {
+  "verdict": "chain",
+  "note": "Successive monkfish frameworks revise specifications and management measures."
+ },
+ "fisheries of the northeastern united states northeast multispecies fishery common pool fishery and other measures for fishing year #": {
+  "verdict": "chain",
+  "note": "Annual common-pool measures for the same multispecies fishery."
+ },
+ "fisheries of the northeastern united states northeast multispecies fishery fishing year # recreational management measures": {
+  "verdict": "chain",
+  "note": "Annual recreational measures update the same fisheries management."
+ },
+ "fisheries of the northeastern united states northeast multispecies fishery trip limit adjustment for the common pool fishery": {
+  "verdict": "events",
+  "note": "Separate in-season trip-limit actions respond to distinct catch conditions."
+ },
+ "fisheries of the northeastern united states scup fishery adjustment to the # winter ii quota": {
+  "verdict": "chain",
+  "note": "Annual Winter II quota adjustments under the same rollover process."
+ },
+ "fisheries of the northeastern united states summer flounder fishery commercial quota harvested for the commonwealth of massachusetts": {
+  "verdict": "chain",
+  "note": "Annual Massachusetts quota closures update the same summer flounder fishery determination."
+ },
+ "fisheries of the northeastern united states summer flounder fishery quota transfer": {
+  "verdict": "events",
+  "note": "Each notice records a separate state-to-state quota transfer."
+ },
+ "fisheries of the northeastern united states summer flounder fishery quota transfer from nc to ct": {
+  "verdict": "events",
+  "note": "Separate annual transfers, including two distinct 2020 quota actions."
+ },
+ "fisheries off west coast states coastal pelagic species fisheries closure": {
+  "verdict": "events",
+  "note": "Separate seasonal Pacific sardine closures as allocations are reached."
+ },
+ "fisheries off west coast states the highly migratory species fishery closure": {
+  "verdict": "events",
+  "note": "Recurring annual seasonal closures for the same conservation area and gear."
+ },
+ "great lakes pilotage rates # annual review and adjustment": {
+  "verdict": "chain",
+  "note": "Annual rate rules set successive Great Lakes pilotage rates; May revised 2015 timing."
+ },
+ "great lakes pilotage rates # annual review and revisions to methodology": {
+  "verdict": "chain",
+  "note": "Successive annual rules update Great Lakes pilotage rates and methodology."
+ },
+ "list of approved spent fuel storage casks holtec international hi storm umax canister storage system certificate of compliance no # amendment no #": {
+  "verdict": "chain",
+  "note": "Successive amendments update the same Holtec cask certificate; paired notices confirm effective dates."
+ },
+ "list of approved spent fuel storage casks tn americas llc nuhoms eos dry spent fuel storage system certificate of compliance no # amendment no #": {
+  "verdict": "chain",
+  "note": "Successive amendments to the same cask certificate, each followed by effective-date confirmation."
+ },
+ "list of fisheries for #": {
+  "verdict": "chain",
+  "note": "Annual NMFS fisheries lists update the same recurring classification."
+ },
+ "listing of color additives exempt from certification spirulina extract confirmation of effective date": {
+  "verdict": "chain",
+  "note": "Repeated effective-date confirmations for successive spirulina color additive amendments."
+ },
+ "magnuson stevens fishery conservation and management act provisions fisheries of the northeastern united states northeast groundfish fishery fishing year # recreational management measures": {
+  "verdict": "chain",
+  "note": "Annual fishing-year measures revise the same Gulf of Maine recreational fishery rules."
+ },
+ "migratory bird hunting migratory bird hunting regulations on certain federal indian reservations and ceded lands for the # # early season": {
+  "verdict": "chain",
+  "note": "Successive seasonal tribal hunting rules cover the same reservations and ceded lands."
+ },
+ "migratory bird subsistence harvest in alaska harvest regulations for migratory birds in alaska during the # season": {
+  "verdict": "chain",
+  "note": "Annual Alaska subsistence harvest regulations recur for the same program and region."
+ },
+ "miscellaneous corrections": {
+  "verdict": "events",
+  "note": "Each NRC correction rule addresses a separate batch of discrete regulatory errors."
+ },
+ "north dakota regulatory program": {
+  "verdict": "chain",
+  "note": "Successive approvals amend the same North Dakota regulatory program."
+ },
+ "ohio regulatory program": {
+  "verdict": "chain",
+  "note": "Successive amendments update the same Ohio state mining regulatory program."
+ },
+ "olives grown in california decreased assessment rate": {
+  "verdict": "chain",
+  "note": "Repeated rate reductions revise the same California olive assessment."
+ },
+ "olives grown in california increased assessment rate": {
+  "verdict": "chain",
+  "note": "Repeated rate increases revise the same California olive assessment."
+ },
+ "pacific halibut fisheries catch sharing plan # annual management measures": {
+  "verdict": "chain",
+  "note": "Annual management measures update the same Pacific halibut fishery rules."
+ },
+ "pacific halibut fisheries catch sharing plan inseason action": {
+  "verdict": "events",
+  "note": "Each notice adds distinct temporary fishing dates during a season."
+ },
+ "pacific halibut fisheries of the west coast # catch sharing plan inseason action": {
+  "verdict": "events",
+  "note": "Each in-season notice changes fishing dates or allocations for separate periods."
+ },
+ "pacific island pelagic fisheries # u s territorial longline bigeye tuna catch limits": {
+  "verdict": "chain",
+  "note": "Annual catch limits renew the same territorial bigeye tuna programme."
+ },
+ "pennsylvania regulatory program": {
+  "verdict": "chain",
+  "note": "Successive amendments and determinations concern Pennsylvania's same mining regulatory program."
+ },
+ "premerger notification reporting and waiting period requirements": {
+  "verdict": "chain",
+  "note": "Successive FTC amendments to the same HSR notification rules."
+ },
+ "privacy act implementation": {
+  "verdict": "mixed",
+  "note": "Treasury and HHS actions address separate systems and records."
+ },
+ "privacy act regulations": {
+  "verdict": "mixed",
+  "note": "Different agencies revise or remove their own Privacy Act regulations."
+ },
+ "qualified financial contracts recordkeeping related to orderly liquidation authority": {
+  "verdict": "chain",
+  "note": "Exemption determinations and compliance extensions concern the same QFC rule."
+ },
+ "radio experimentation and market trials streamlining rules": {
+  "verdict": "chain",
+  "note": "FCC actions amend, correct, and implement the same experimental radio rules."
+ },
+ "reef fish fishery of the gulf of mexico # recreational accountability measure and closure for gulf of mexico gray triggerfish": {
+  "verdict": "events",
+  "note": "Separate annual gray triggerfish accountability measures and closures."
+ },
+ "rules of practice": {
+  "verdict": "mixed",
+  "note": "FTC actions revise distinct practice rules and procedures."
+ },
+ "safety standard for gates and enclosures": {
+  "verdict": "chain",
+  "note": "Successive updates to the same mandatory gates and enclosures safety standard."
+ },
+ "special local regulation chesapeake bay between sandy point and kent island md": {
+  "verdict": "events",
+  "note": "Recurring event safety zones; each year's regulation covers a separate race."
+ },
+ "special local regulation choptank river cambridge md": {
+  "verdict": "mixed",
+  "note": "Covers separate Cambridge events, including boat races and swim events."
+ },
+ "subsistence management regulations for public lands in alaska # # and # # subsistence taking of wildlife regulations": {
+  "verdict": "chain",
+  "note": "Successive biennial regulations update Alaska subsistence seasons and harvest rules."
+ },
+ "taking of marine mammals incidental to commercial fishing operations atlantic large whale take reduction plan regulations": {
+  "verdict": "chain",
+  "note": "Each rule modifies the same Atlantic Large Whale Take Reduction Plan."
+ },
+ "telemarketing sales rule fees": {
+  "verdict": "chain",
+  "note": "Annual fee updates revise the same Do Not Call Registry program."
+ },
+ "texas regulatory program": {
+  "verdict": "chain",
+  "note": "Successive approvals amend the same Texas regulatory program."
+ },
+ "wireless emergency alerts emergency alert system": {
+  "verdict": "chain",
+  "note": "Actions successively revise or implement the same Wireless Emergency Alerts rules."
+ }
+}

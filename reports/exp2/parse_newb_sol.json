@@ -1,0 +1,887 @@
+{
+ "B001": {
+  "intent": "valid_at",
+  "target": "2026-03-04",
+  "horizon": null
+ },
+ "B002": {
+  "intent": "valid_at",
+  "target": "2024-08-24",
+  "horizon": null
+ },
+ "B003": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2018-08-18"
+ },
+ "B004": {
+  "intent": "valid_at",
+  "target": "2026-09-12",
+  "horizon": null
+ },
+ "B005": {
+  "intent": "valid_known",
+  "target": "2016-02-07",
+  "horizon": "2014-09-18"
+ },
+ "B006": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B007": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2022-12-08"
+ },
+ "B008": {
+  "intent": "valid_known",
+  "target": "2026-03-04",
+  "horizon": "2026-11-23"
+ },
+ "B009": {
+  "intent": "valid_at",
+  "target": "2022-07-17",
+  "horizon": null
+ },
+ "B010": {
+  "intent": "valid_known",
+  "target": "2022-02-13",
+  "horizon": "2022-02-13"
+ },
+ "B011": {
+  "intent": "valid_known",
+  "target": "2017-01-14",
+  "horizon": "2015-11-05"
+ },
+ "B012": {
+  "intent": "valid_known",
+  "target": "2019-05-01",
+  "horizon": "2018-10-04"
+ },
+ "B013": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B014": {
+  "intent": "valid_known",
+  "target": "2025-08-12",
+  "horizon": "2024-11-18"
+ },
+ "B015": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2020-03-29"
+ },
+ "B016": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B017": {
+  "intent": "valid_known",
+  "target": "2015-08-27",
+  "horizon": "2017-04-02"
+ },
+ "B018": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B019": {
+  "intent": "valid_known",
+  "target": "2021-11-09",
+  "horizon": "2021-11-09"
+ },
+ "B020": {
+  "intent": "valid_known",
+  "target": "2012-11-28",
+  "horizon": "2014-08-02"
+ },
+ "B021": {
+  "intent": "valid_known",
+  "target": "2024-08-24",
+  "horizon": "2024-08-24"
+ },
+ "B022": {
+  "intent": "valid_known",
+  "target": "2017-09-03",
+  "horizon": "2016-05-21"
+ },
+ "B023": {
+  "intent": "valid_at",
+  "target": "2025-03-15",
+  "horizon": null
+ },
+ "B024": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2019-05-25"
+ },
+ "B025": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2021-09-14"
+ },
+ "B026": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2025-01-04"
+ },
+ "B027": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2019-04-17"
+ },
+ "B028": {
+  "intent": "valid_known",
+  "target": "2023-03-01",
+  "horizon": "2022-08-22"
+ },
+ "B029": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B030": {
+  "intent": "valid_known",
+  "target": "2017-09-03",
+  "horizon": "2019-05-13"
+ },
+ "B031": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2019-12-15"
+ },
+ "B032": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B033": {
+  "intent": "valid_at",
+  "target": "2016-07-28",
+  "horizon": null
+ },
+ "B034": {
+  "intent": "valid_known",
+  "target": "2022-05-17",
+  "horizon": "2021-11-08"
+ },
+ "B035": {
+  "intent": "valid_known",
+  "target": "2019-05-31",
+  "horizon": "2018-01-31"
+ },
+ "B036": {
+  "intent": "valid_known",
+  "target": "2019-09-13",
+  "horizon": "2020-01-30"
+ },
+ "B037": {
+  "intent": "valid_known",
+  "target": "2024-03-13",
+  "horizon": "2024-03-13"
+ },
+ "B038": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B039": {
+  "intent": "valid_known",
+  "target": "2025-01-04",
+  "horizon": "2026-01-09"
+ },
+ "B040": {
+  "intent": "valid_known",
+  "target": "2021-12-07",
+  "horizon": "2021-06-20"
+ },
+ "B041": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2017-09-10"
+ },
+ "B042": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2025-08-12"
+ },
+ "B043": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2015-03-14"
+ },
+ "B044": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2013-06-04"
+ },
+ "B045": {
+  "intent": "valid_at",
+  "target": "2023-03-01",
+  "horizon": null
+ },
+ "B046": {
+  "intent": "valid_known",
+  "target": "2014-07-08",
+  "horizon": "2013-04-01"
+ },
+ "B047": {
+  "intent": "valid_known",
+  "target": "2026-03-04",
+  "horizon": "2026-03-04"
+ },
+ "B048": {
+  "intent": "valid_known",
+  "target": "2025-02-15",
+  "horizon": "2023-12-15"
+ },
+ "B049": {
+  "intent": "valid_known",
+  "target": "2020-06-12",
+  "horizon": "2020-10-23"
+ },
+ "B050": {
+  "intent": "valid_at",
+  "target": "2019-04-17",
+  "horizon": null
+ },
+ "B051": {
+  "intent": "valid_at",
+  "target": "2018-11-06",
+  "horizon": null
+ },
+ "B052": {
+  "intent": "valid_known",
+  "target": "2016-09-15",
+  "horizon": "2015-04-20"
+ },
+ "B053": {
+  "intent": "valid_at",
+  "target": "2015-07-02",
+  "horizon": null
+ },
+ "B054": {
+  "intent": "valid_known",
+  "target": "2018-12-02",
+  "horizon": "2018-12-02"
+ },
+ "B055": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2016-02-21"
+ },
+ "B056": {
+  "intent": "valid_known",
+  "target": "2013-03-09",
+  "horizon": "2013-03-09"
+ },
+ "B057": {
+  "intent": "valid_known",
+  "target": "2015-02-01",
+  "horizon": "2014-06-12"
+ },
+ "B058": {
+  "intent": "valid_known",
+  "target": "2019-01-14",
+  "horizon": "2017-10-04"
+ },
+ "B059": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B060": {
+  "intent": "valid_known",
+  "target": "2018-09-22",
+  "horizon": "2017-10-11"
+ },
+ "B061": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2021-07-18"
+ },
+ "B062": {
+  "intent": "valid_known",
+  "target": "2023-12-05",
+  "horizon": "2023-12-05"
+ },
+ "B063": {
+  "intent": "valid_known",
+  "target": "2026-05-25",
+  "horizon": "2026-01-13"
+ },
+ "B064": {
+  "intent": "valid_at",
+  "target": "2018-08-18",
+  "horizon": null
+ },
+ "B065": {
+  "intent": "valid_known",
+  "target": "2023-01-17",
+  "horizon": "2023-01-17"
+ },
+ "B066": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2020-10-03"
+ },
+ "B067": {
+  "intent": "valid_known",
+  "target": "2017-07-25",
+  "horizon": "2018-04-14"
+ },
+ "B068": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B069": {
+  "intent": "valid_known",
+  "target": "2015-08-27",
+  "horizon": "2015-08-27"
+ },
+ "B070": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B071": {
+  "intent": "valid_known",
+  "target": "2025-07-12",
+  "horizon": "2025-07-12"
+ },
+ "B072": {
+  "intent": "valid_at",
+  "target": "2022-04-27",
+  "horizon": null
+ },
+ "B073": {
+  "intent": "valid_known",
+  "target": "2017-11-08",
+  "horizon": "2018-04-26"
+ },
+ "B074": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B075": {
+  "intent": "valid_known",
+  "target": "2023-01-17",
+  "horizon": "2024-06-11"
+ },
+ "B076": {
+  "intent": "valid_known",
+  "target": "2024-09-06",
+  "horizon": "2025-07-01"
+ },
+ "B077": {
+  "intent": "valid_known",
+  "target": "2025-07-12",
+  "horizon": "2026-09-28"
+ },
+ "B078": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B079": {
+  "intent": "valid_known",
+  "target": "2017-04-20",
+  "horizon": "2016-01-28"
+ },
+ "B080": {
+  "intent": "valid_known",
+  "target": "2025-03-17",
+  "horizon": "2024-11-29"
+ },
+ "B081": {
+  "intent": "valid_at",
+  "target": "2025-02-15",
+  "horizon": null
+ },
+ "B082": {
+  "intent": "valid_known",
+  "target": "2024-09-02",
+  "horizon": "2026-05-27"
+ },
+ "B083": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2021-11-15"
+ },
+ "B084": {
+  "intent": "valid_known",
+  "target": "2013-09-15",
+  "horizon": "2015-08-15"
+ },
+ "B085": {
+  "intent": "valid_known",
+  "target": "2020-10-03",
+  "horizon": "2020-10-03"
+ },
+ "B086": {
+  "intent": "valid_known",
+  "target": "2025-01-04",
+  "horizon": "2025-01-04"
+ },
+ "B087": {
+  "intent": "valid_known",
+  "target": "2021-12-07",
+  "horizon": "2021-12-07"
+ },
+ "B088": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2014-04-23"
+ },
+ "B089": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2015-05-07"
+ },
+ "B090": {
+  "intent": "valid_known",
+  "target": "2019-01-14",
+  "horizon": "2019-01-14"
+ },
+ "B091": {
+  "intent": "valid_known",
+  "target": "2024-02-20",
+  "horizon": "2025-05-29"
+ },
+ "B092": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B093": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B094": {
+  "intent": "valid_known",
+  "target": "2019-09-13",
+  "horizon": "2019-09-13"
+ },
+ "B095": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2013-10-08"
+ },
+ "B096": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B097": {
+  "intent": "valid_known",
+  "target": "2017-04-27",
+  "horizon": "2016-03-23"
+ },
+ "B098": {
+  "intent": "valid_known",
+  "target": "2023-03-01",
+  "horizon": "2023-03-01"
+ },
+ "B099": {
+  "intent": "valid_known",
+  "target": "2017-02-18",
+  "horizon": "2016-09-23"
+ },
+ "B100": {
+  "intent": "valid_known",
+  "target": "2024-02-20",
+  "horizon": "2024-02-20"
+ },
+ "B101": {
+  "intent": "valid_at",
+  "target": "2015-02-01",
+  "horizon": null
+ },
+ "B102": {
+  "intent": "valid_at",
+  "target": "2017-04-27",
+  "horizon": null
+ },
+ "B103": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2015-08-27"
+ },
+ "B104": {
+  "intent": "valid_known",
+  "target": "2021-11-09",
+  "horizon": "2021-03-16"
+ },
+ "B105": {
+  "intent": "valid_known",
+  "target": "2020-04-25",
+  "horizon": "2020-04-25"
+ },
+ "B106": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2026-09-12"
+ },
+ "B107": {
+  "intent": "valid_known",
+  "target": "2020-11-24",
+  "horizon": "2020-06-17"
+ },
+ "B108": {
+  "intent": "valid_known",
+  "target": "2017-02-24",
+  "horizon": "2016-04-28"
+ },
+ "B109": {
+  "intent": "valid_at",
+  "target": "2012-11-28",
+  "horizon": null
+ },
+ "B110": {
+  "intent": "valid_known",
+  "target": "2017-10-06",
+  "horizon": "2017-10-06"
+ },
+ "B111": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2017-07-13"
+ },
+ "B112": {
+  "intent": "valid_known",
+  "target": "2019-05-25",
+  "horizon": "2019-11-13"
+ },
+ "B113": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2020-06-12"
+ },
+ "B114": {
+  "intent": "valid_at",
+  "target": "2020-01-21",
+  "horizon": null
+ },
+ "B115": {
+  "intent": "valid_known",
+  "target": "2020-10-03",
+  "horizon": "2020-10-03"
+ },
+ "B116": {
+  "intent": "valid_known",
+  "target": "2023-01-15",
+  "horizon": "2023-01-15"
+ },
+ "B117": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2026-01-31"
+ },
+ "B118": {
+  "intent": "valid_known",
+  "target": "2013-09-15",
+  "horizon": "2013-09-15"
+ },
+ "B119": {
+  "intent": "valid_at",
+  "target": "2019-10-21",
+  "horizon": null
+ },
+ "B120": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B121": {
+  "intent": "valid_known",
+  "target": "2013-08-27",
+  "horizon": "2012-06-30"
+ },
+ "B122": {
+  "intent": "valid_at",
+  "target": "2025-11-02",
+  "horizon": null
+ },
+ "B123": {
+  "intent": "valid_at",
+  "target": "2024-09-02",
+  "horizon": null
+ },
+ "B124": {
+  "intent": "valid_known",
+  "target": "2013-01-30",
+  "horizon": "2011-08-29"
+ },
+ "B125": {
+  "intent": "valid_known",
+  "target": "2015-03-14",
+  "horizon": "2017-02-18"
+ },
+ "B126": {
+  "intent": "valid_at",
+  "target": "2020-03-29",
+  "horizon": null
+ },
+ "B127": {
+  "intent": "valid_known",
+  "target": "2025-11-02",
+  "horizon": "2026-11-23"
+ },
+ "B128": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2022-04-14"
+ },
+ "B129": {
+  "intent": "valid_known",
+  "target": "2017-04-20",
+  "horizon": "2017-04-20"
+ },
+ "B130": {
+  "intent": "valid_known",
+  "target": "2025-03-18",
+  "horizon": "2025-06-04"
+ },
+ "B131": {
+  "intent": "valid_known",
+  "target": "2019-12-15",
+  "horizon": "2020-10-13"
+ },
+ "B132": {
+  "intent": "valid_known",
+  "target": "2019-05-31",
+  "horizon": "2019-05-31"
+ },
+ "B133": {
+  "intent": "valid_known",
+  "target": "2022-03-16",
+  "horizon": "2023-07-26"
+ },
+ "B134": {
+  "intent": "valid_known",
+  "target": "2017-09-03",
+  "horizon": "2017-09-03"
+ },
+ "B135": {
+  "intent": "valid_at",
+  "target": "2024-09-06",
+  "horizon": null
+ },
+ "B136": {
+  "intent": "valid_known",
+  "target": "2014-09-02",
+  "horizon": "2016-03-12"
+ },
+ "B137": {
+  "intent": "valid_known",
+  "target": "2013-02-14",
+  "horizon": "2014-12-28"
+ },
+ "B138": {
+  "intent": "valid_known",
+  "target": "2022-12-18",
+  "horizon": "2021-08-27"
+ },
+ "B139": {
+  "intent": "valid_known",
+  "target": "2017-07-29",
+  "horizon": "2017-10-15"
+ },
+ "B140": {
+  "intent": "valid_known",
+  "target": "2023-12-05",
+  "horizon": "2023-03-29"
+ },
+ "B141": {
+  "intent": "valid_known",
+  "target": "2023-03-03",
+  "horizon": "2022-11-05"
+ },
+ "B142": {
+  "intent": "valid_known",
+  "target": "2012-11-03",
+  "horizon": "2012-11-03"
+ },
+ "B143": {
+  "intent": "valid_known",
+  "target": "2018-11-06",
+  "horizon": "2019-10-14"
+ },
+ "B144": {
+  "intent": "valid_at",
+  "target": "2013-01-30",
+  "horizon": null
+ },
+ "B145": {
+  "intent": "valid_at",
+  "target": "2015-08-05",
+  "horizon": null
+ },
+ "B146": {
+  "intent": "valid_at",
+  "target": "2018-09-22",
+  "horizon": null
+ },
+ "B147": {
+  "intent": "valid_at",
+  "target": "2021-09-14",
+  "horizon": null
+ },
+ "B148": {
+  "intent": "valid_at",
+  "target": "2022-04-14",
+  "horizon": null
+ },
+ "B149": {
+  "intent": "valid_known",
+  "target": "2020-03-29",
+  "horizon": "2021-11-16"
+ },
+ "B150": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B151": {
+  "intent": "valid_known",
+  "target": "2018-12-02",
+  "horizon": "2017-11-29"
+ },
+ "B152": {
+  "intent": "valid_known",
+  "target": "2021-07-18",
+  "horizon": "2021-11-19"
+ },
+ "B153": {
+  "intent": "valid_at",
+  "target": "2019-02-09",
+  "horizon": null
+ },
+ "B154": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B155": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2017-04-20"
+ },
+ "B156": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B157": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B158": {
+  "intent": "valid_known",
+  "target": "2013-06-04",
+  "horizon": "2014-02-09"
+ },
+ "B159": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2026-05-25"
+ },
+ "B160": {
+  "intent": "valid_at",
+  "target": "2023-03-03",
+  "horizon": null
+ },
+ "B161": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2012-11-03"
+ },
+ "B162": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B163": {
+  "intent": "valid_known",
+  "target": "2026-09-06",
+  "horizon": "2026-09-06"
+ },
+ "B164": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B165": {
+  "intent": "valid_known",
+  "target": "2016-07-28",
+  "horizon": "2016-07-28"
+ },
+ "B166": {
+  "intent": "valid_known",
+  "target": "2016-01-29",
+  "horizon": "2016-01-29"
+ },
+ "B167": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B168": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B169": {
+  "intent": "valid_known",
+  "target": "2013-05-01",
+  "horizon": "2013-01-30"
+ },
+ "B170": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2014-09-14"
+ },
+ "B171": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B172": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B173": {
+  "intent": "valid_at",
+  "target": "2014-07-08",
+  "horizon": null
+ },
+ "B174": {
+  "intent": "current",
+  "target": "2026-11-23",
+  "horizon": null
+ },
+ "B175": {
+  "intent": "known_at",
+  "target": null,
+  "horizon": "2017-04-27"
+ },
+ "B176": {
+  "intent": "valid_known",
+  "target": "2016-08-20",
+  "horizon": "2018-05-28"
+ },
+ "B177": {
+  "intent": "valid_known",
+  "target": "2019-01-28",
+  "horizon": "2020-03-24"
+ }
+}

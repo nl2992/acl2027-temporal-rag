@@ -1,0 +1,31 @@
+scorer: BM25 | auditor gpt-6-luna (a model, not a human audit)
+
+## cluster verdicts, test5: {'mixed': 12, 'events': 33, 'chain': 55}
+
+## cluster verdicts, test6: {'events': 7, 'chain': 19, 'mixed': 1}
+
+test5 template top-1 by cluster verdict (n cases)
+  B3 gated                   all 0.496 | chain 0.505 (610) | events 0.521 (453) | mixed 0.407 (189)
+  router over B2/B3 gated    all 0.670 | chain 0.667 (610) | events 0.682 (453) | mixed 0.651 (189)
+  v2                         all 0.780 | chain 0.785 (610) | events 0.832 (453) | mixed 0.640 (189)
+
+## date audit, test5: 885 rules, start read for 885; start differs from the recorded effective date: 20; of these the recorded date equals the audited end: 8
+   end of validity: auditor and regex agree on 0.977; auditor finds an end the regex misses 3; the reverse 13
+
+## date audit, test6: 233 rules, start read for 233; start differs from the recorded effective date: 13; of these the recorded date equals the audited end: 3
+
+disagreements by category (assistant's reading): A 7, B 3, C 7, D 3
+
+test5 cases whose gold answer changes under audited dates: 79 of 1252
+  B3 gated                   frozen labels 0.496 | audited labels: system on recorded dates 0.442, system on audited dates 0.473
+  router over B2/B3 gated    frozen labels 0.670 | audited labels: system on recorded dates 0.617, system on audited dates 0.644
+  v2                         frozen labels 0.780 | audited labels: system on recorded dates 0.728, system on audited dates 0.774
+
+## partial rescoring: only some audited values applied, to labels and system alike (changed gold; top-1)
+  A only (end recorded as start)     changed   6 | B3 gated 0.498 | router over B2/B3 gated 0.670 | v2 0.780
+  A and C (adds notices)             changed  12 | B3 gated 0.501 | router over B2/B3 gated 0.673 | v2 0.782
+  all 20 starts, ends as before      changed  16 | B3 gated 0.502 | router over B2/B3 gated 0.673 | v2 0.783
+  end errors only (comment dates etc.) changed   5 | B3 gated 0.493 | router over B2/B3 gated 0.667 | v2 0.777
+  A starts plus end errors           changed  11 | B3 gated 0.495 | router over B2/B3 gated 0.667 | v2 0.777
+
+## CFR-part screen against auditor, test5: flagged 6; auditor verdicts on them {'mixed': 5, 'events': 1}

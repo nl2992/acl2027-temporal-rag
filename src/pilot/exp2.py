@@ -203,6 +203,27 @@ def score():
     if "v2 + model luna" in hit:
         for other in [n for n in hit if n != "v2 + model luna"]:
             print(f"  v2 + model luna minus {other:34} %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", other))
+    if "v2 + model luna" in hit:
+        one = [i for i in ids if group[i] == "one-date"]
+        keep_all = ids[:]; ids[:] = one
+        print(f"  one-date only ({len(one)}): minus router over B2/B3 + model luna %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", "router over B2/B3 + model luna"))
+        if len(one) < len(keep_all):
+            ids[:] = [i for i in keep_all if group[i] != "one-date"]
+            print(f"  two-date only ({len(ids)}): minus router over B2/B3 + model luna %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", "router over B2/B3 + model luna"))
+        ids[:] = keep_all
+        stage = collections.Counter()   # first stage at which v2 + model luna loses the answer
+        for i in ids:
+            g = GOLD[id(CASE[i])]; top = v2(i, "model luna")
+            if top == g: stage["correct"] += 1; continue
+            it, t, h = parses["model luna"][i]
+            if (it, t, h) != parses["true"][i]: stage["parse wrong"] += 1; continue
+            if g == "NONE": stage["should abstain"] += 1; continue
+            s_, z = pool(q[i], K)
+            if g not in s_: stage["gold not retrieved"] += 1
+            elif z[g] < max(z.values()) - DL: stage["gold cut by gate"] += 1
+            elif C[top]["family"] != CASE[i]["family"] if top in C else True: stage["wrong family or abstained"] += 1
+            else: stage["wrong version of right family"] += 1
+        print("\n## v2 + model luna, where it loses: " + " | ".join(f"{k} {v / len(ids):.3f}" for k, v in stage.most_common()))
     if SET != "old":   # sensitivity: drop questions that still break a writing rule
         keep = {r["case_id"] for r in csv.DictReader(open(f"{QDIR}/q_{SET}.csv")) if not r["rule_broken"]}
         print(f"\n## sensitivity: only the {len(keep)} questions that break no writing rule")

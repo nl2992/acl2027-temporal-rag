@@ -5,6 +5,7 @@ gold NONE: 48 | groups: {'one-date': 117, 'h<t': 30, 'h>t': 30}
 regex              intent 0.458  all 0.446 | one-date: 0.496 | h<t: 0.400 | h>t: 0.300
 regex repaired     intent 0.949  all 0.949 | one-date: 0.949 | h<t: 1.000 | h>t: 0.900
 model luna         intent 0.994  all 0.994 | one-date: 0.991 | h<t: 1.000 | h>t: 1.000
+model sol          intent 1.000  all 1.000 | one-date: 1.000 | h<t: 1.000 | h>t: 1.000
 
 ## top-1 vs metadata key
 system                                all  inadm  one-date  h<t   h>t  | one-date by intent
@@ -13,16 +14,26 @@ router over B2/B3 (regex)           0.469  0.175  0.487  0.367 0.500 | current 0
 v2 + regex                          0.497  0.113  0.538  0.600 0.233 | current 0.59 valid_at 0.63 known_at 0.50 valid_known 0.43
 v2 + regex repaired                 0.599  0.023  0.615  0.700 0.433 | current 0.59 valid_at 0.73 known_at 0.67 valid_known 0.47
 v2 + model luna                     0.633  0.006  0.641  0.700 0.533 | current 0.59 valid_at 0.73 known_at 0.73 valid_known 0.50
+v2 + model sol                      0.638  0.000  0.650  0.700 0.533 | current 0.59 valid_at 0.73 known_at 0.73 valid_known 0.53
 router over B2/B3 + model luna      0.514  0.169  0.564  0.267 0.567 | current 0.59 valid_at 0.70 known_at 0.63 valid_known 0.33
+router over B2/B3 + model sol       0.514  0.169  0.564  0.267 0.567 | current 0.59 valid_at 0.70 known_at 0.63 valid_known 0.33
 v2, true intent and dates           0.638  0.000  0.650  0.700 0.533 | current 0.59 valid_at 0.73 known_at 0.73 valid_known 0.53
+model re-ranker, top 20             0.599  0.153  0.641  0.433 0.600 | current 0.78 valid_at 0.60 known_at 0.80 valid_known 0.40
 
 ## family-cluster bootstrap, top-1 difference
   v2 + model luna minus B3 gated (regex dates)             +0.215 [+0.143, +0.287]
   v2 + model luna minus router over B2/B3 (regex)          +0.164 [+0.101, +0.232]
   v2 + model luna minus v2 + regex                         +0.136 [+0.079, +0.199]
   v2 + model luna minus v2 + regex repaired                +0.034 [+0.011, +0.059]
+  v2 + model luna minus v2 + model sol                     -0.006 [-0.018, +0.000]
   v2 + model luna minus router over B2/B3 + model luna     +0.119 [+0.062, +0.179]
+  v2 + model luna minus router over B2/B3 + model sol      +0.119 [+0.062, +0.179]
   v2 + model luna minus v2, true intent and dates          -0.006 [-0.018, +0.000]
+  v2 + model luna minus model re-ranker, top 20            +0.034 [-0.064, +0.131]
+  one-date only (117): minus router over B2/B3 + model luna +0.077 [+0.030, +0.127]
+  two-date only (60): minus router over B2/B3 + model luna +0.200 [+0.105, +0.311]
+
+## v2 + model luna, where it loses: correct 0.633 | gold cut by gate 0.181 | should abstain 0.096 | wrong family or abstained 0.062 | gold not retrieved 0.023 | parse wrong 0.006
 
 ## sensitivity: only the 142 questions that break no writing rule
   B3 gated (regex dates)             0.423
@@ -30,6 +41,9 @@ v2, true intent and dates           0.638  0.000  0.650  0.700 0.533 | current 0
   v2 + regex                         0.535
   v2 + regex repaired                0.627
   v2 + model luna                    0.655
+  v2 + model sol                     0.662
   router over B2/B3 + model luna     0.535
+  router over B2/B3 + model sol      0.535
   v2, true intent and dates          0.662
+  model re-ranker, top 20            0.620
   v2 + model luna minus v2 + regex +0.120 [+0.065, +0.186]
