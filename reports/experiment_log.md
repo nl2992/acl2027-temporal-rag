@@ -194,3 +194,6 @@ Commands: `python3 -B src/pilot/build_test6.py`; `src/pilot/exp2_run.sh "exp2.py
 - Cluster audit (test5): 55 chain, 33 events, 12 mixed. Date audit: 20/885 starts differ; confirmed errors move v2 .780->.777; the all-values rescore (79 gold changes) includes auditor misses.
 - Failures: one Codex usage limit (resumed 13:17); one invalid-JSON reply redrawn.
 - After review round 2: gpt-6.1-sol re-ranker (same prompt, BM25 top 20, planned in PLAN.md before running) .825 NEW-B and .778 NEW-A, above v2+model parser (difference -.192 [-.268,-.119], -.106 [-.175,-.046]); dense v2 .740/.778. One more Codex usage limit (resumed after 18:18).
+
+## 2026-11-28: ARIS run 2 (reviewer gpt-6-luna high; review-stage/run2/, local)
+Rounds 1-3: 4/10, not ready. Round 3 point about the 700-character cut in the date audit does not apply: the longest DATES statement in test5/test6 is 640 characters. Loop stopped; remaining blockers need people or a new model download.

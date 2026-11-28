@@ -137,3 +137,4 @@ Cheaper reviewer than rounds 1-4 (gpt-6-astra), so the score is not comparable. 
 
 ## 2026-11-28: improvement round 2
 Executed: error breakdown, test6 build, model query parser and repaired regex parser on fresh model-written sets, re-ranker, model audits of date roles and cluster replacement. Written into paper/main.tex (new section "What Repairs the Language Failure", audit paragraphs). Not verified: no human questions, labels or audits; the reading of the 20 date disagreements is the assistant's. Next: ARIS review loop.
+ARIS run 2: three rounds, 4/10 not ready. Open: human questions and labels; human check of clusters (a model judges 45 of 100 test5 clusters not to be replacement chains); stronger retriever (download needs approval). The gpt-6.1-sol re-ranker beats the repaired pipeline with BM25 candidates.
