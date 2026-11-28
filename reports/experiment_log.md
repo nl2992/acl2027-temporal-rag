@@ -193,3 +193,4 @@ Commands: `python3 -B src/pilot/build_test6.py`; `src/pilot/exp2_run.sh "exp2.py
 - Primary (NEW-B, 177 q): v2+model parser minus v2+regex +.136 [.079,.199] BM25, +.186 [.123,.249] dense. NEW-A +.094, +.144. Old 120 (not independent of the prompt) +.142, +.175.
 - Cluster audit (test5): 55 chain, 33 events, 12 mixed. Date audit: 20/885 starts differ; confirmed errors move v2 .780->.777; the all-values rescore (79 gold changes) includes auditor misses.
 - Failures: one Codex usage limit (resumed 13:17); one invalid-JSON reply redrawn.
+- After review round 2: gpt-6.1-sol re-ranker (same prompt, BM25 top 20, planned in PLAN.md before running) .825 NEW-B and .778 NEW-A, above v2+model parser (difference -.192 [-.268,-.119], -.106 [-.175,-.046]); dense v2 .740/.778. One more Codex usage limit (resumed after 18:18).

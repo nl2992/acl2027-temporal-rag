@@ -17,7 +17,7 @@ def manifest():
     codex_call.call = record
     jobs = [("exp2.py", "write", s) for s in ("dev", "newa", "newb")] + [("exp2.py", "parse", s, "luna") for s in ("dev", "newa", "newb", "old")]
     jobs += [("exp2.py", "parse", s, "sol") for s in ("newa", "newb", "old")] + [("exp2.py", "rerank", s) for s in ("newa", "newb")]
-    jobs += [("exp2_audit.py", "dates"), ("exp2_audit.py", "chains")]
+    jobs += [("exp2.py", "rerank61", s) for s in ("newa", "newb")] + [("exp2_audit.py", "dates"), ("exp2_audit.py", "chains")]
     import runpy, io, contextlib
     for script, *args in jobs:
         sys.argv = [script, *args]; os.environ.pop("CORPUS", None); os.environ.pop("CASES", None); sys.modules.pop("common", None)
