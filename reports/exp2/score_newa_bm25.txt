@@ -1,0 +1,35 @@
+set newa | scorer BM25 | 180 questions, 75 families | model-written, not human data
+gold NONE: 63 | groups: {'one-date': 120, 'h<t': 30, 'h>t': 30}
+
+## parsing: intent right / intent and both dates right (two-date h<t, h>t)
+regex              intent 0.494  all 0.483 | one-date: 0.533 | h<t: 0.267 | h>t: 0.500
+regex repaired     intent 0.950  all 0.939 | one-date: 0.950 | h<t: 0.967 | h>t: 0.867
+model luna         intent 1.000  all 1.000 | one-date: 1.000 | h<t: 1.000 | h>t: 1.000
+
+## top-1 vs metadata key
+system                                all  inadm  one-date  h<t   h>t  | one-date by intent
+B3 gated (regex dates)              0.439  0.161  0.392  0.300 0.767 | current 0.60 valid_at 0.67 known_at 0.00 valid_known 0.30
+router over B2/B3 (regex)           0.522  0.167  0.533  0.267 0.733 | current 0.60 valid_at 0.67 known_at 0.50 valid_known 0.37
+v2 + regex                          0.578  0.094  0.567  0.600 0.600 | current 0.63 valid_at 0.63 known_at 0.47 valid_known 0.53
+v2 + regex repaired                 0.650  0.017  0.642  0.667 0.667 | current 0.63 valid_at 0.67 known_at 0.57 valid_known 0.70
+v2 + model luna                     0.672  0.000  0.650  0.667 0.767 | current 0.63 valid_at 0.67 known_at 0.60 valid_known 0.70
+router over B2/B3 + model luna      0.528  0.178  0.550  0.200 0.767 | current 0.60 valid_at 0.67 known_at 0.63 valid_known 0.30
+v2, true intent and dates           0.672  0.000  0.650  0.667 0.767 | current 0.63 valid_at 0.67 known_at 0.60 valid_known 0.70
+
+## family-cluster bootstrap, top-1 difference
+  v2 + model luna minus B3 gated (regex dates)             +0.233 [+0.167, +0.306]
+  v2 + model luna minus router over B2/B3 (regex)          +0.150 [+0.090, +0.213]
+  v2 + model luna minus v2 + regex                         +0.094 [+0.056, +0.135]
+  v2 + model luna minus v2 + regex repaired                +0.022 [+0.005, +0.046]
+  v2 + model luna minus router over B2/B3 + model luna     +0.144 [+0.073, +0.220]
+  v2 + model luna minus v2, true intent and dates          +0.000 [+0.000, +0.000]
+
+## sensitivity: only the 149 questions that break no writing rule
+  B3 gated (regex dates)             0.443
+  router over B2/B3 (regex)          0.503
+  v2 + regex                         0.544
+  v2 + regex repaired                0.604
+  v2 + model luna                    0.631
+  router over B2/B3 + model luna     0.517
+  v2, true intent and dates          0.631
+  v2 + model luna minus v2 + regex +0.087 [+0.047, +0.132]
