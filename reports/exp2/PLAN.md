@@ -42,3 +42,6 @@ Audit results never replace the frozen test5 labels or headline numbers; they ar
 - Parser batch size 20 -> 40 and re-ranker batch kept at 8, to spare quota (changed before any parser output).
 - E4 regex repair frozen: `src/pilot/parser_v3.py`, written from DEV questions only; 0.978 intent-and-dates on DEV (development fit, not a result).
 9cf11efe04d51265ed83a3976cb65e051427d9e3010d5b20ee6c498fffe6bbf8  src/pilot/parser_v3.py
+- 2026-11-28 13:2x: DEV parse by gpt-6-luna: intent and dates 1.000 (180 questions; regex 0.461, repaired regex 0.978). PARSE prompt left unchanged and frozen before any NEW/old parse. sha256 of the PARSE block in `src/pilot/exp2.py`: c51265d528ae0631e1a8623715caae098e166867f385ae0938d0614835c401ad
+- The PARSE sentence about words that "merely describe the subject of the rule" comes from a failure seen on the 120 old cases, so old-set parser results are not independent of the prompt. NEW-A and NEW-B are.
+- Writing-rule breaks left after one retry: DEV 31 count printed for NEW-A, 35 for NEW-B (see `rule_broken`). Kept in all primary numbers; a sensitivity row without them is reported beside (added after the sets were written, before any parse).

@@ -203,5 +203,12 @@ def score():
     if "v2 + model luna" in hit:
         for other in [n for n in hit if n != "v2 + model luna"]:
             print(f"  v2 + model luna minus {other:34} %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", other))
+    if SET != "old":   # sensitivity: drop questions that still break a writing rule
+        keep = {r["case_id"] for r in csv.DictReader(open(f"{QDIR}/q_{SET}.csv")) if not r["rule_broken"]}
+        print(f"\n## sensitivity: only the {len(keep)} questions that break no writing rule")
+        for name in hit: print(f"  {name:34} {st.mean(hit[name][i] for i in ids if i in keep):.3f}")
+        if "v2 + model luna" in hit:
+            ids[:] = [i for i in ids if i in keep]
+            print("  v2 + model luna minus v2 + regex %+.3f [%+.3f, %+.3f]" % boot("v2 + model luna", "v2 + regex"))
 
 {"write": write, "parse": parse, "rerank": rerank, "score": score}[STAGE]()

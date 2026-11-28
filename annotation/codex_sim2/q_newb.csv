@@ -1,0 +1,178 @@
+case_id,question,writer,rule_broken
+B001,"Could you identify the Great Lakes pilotage rate rule that applied on March 4, 2026, drawing on later publications too if helpful?",gpt-6.1-sol,
+B002,"Which Pennsylvania regulatory program rule applied on August 24, 2024, taking later publications into account?",gpt-6.1-terra,
+B003,"As of August 18, 2018, what was the latest published revision to the cellular licensing rules for unserved areas, whether or not it had taken effect?",gpt-6.1-sol,
+B004,"What rule governed the northeastern monkfish fishery on September 12, 2026, considering information published afterward as well?",gpt-6.1-terra,
+B005,"Based on material published by September 18, 2014, which rule version would govern Pacific cod fishing on February 7, 2016, for catcher boats under 60 feet using pots or hook-and-line gear in Bering and Aleutian waters?",gpt-6.1-sol,
+B006,"As of November 23, 2026, which version of the boating regulation for the Chesapeake Bay waters between Kent Island and Sandy Point, Maryland, is in effect?",gpt-6.1-terra,
+B007,"By December 8, 2022, which edition of the rules for commercial shark fishing in Atlantic waters had appeared most recently, including any edition still awaiting its effective date?",gpt-6.1-sol,
+B008,"Based on material available through November 23, 2026, which Great Lakes pilotage rate rule applied on March 4, 2026?",gpt-6.1-terra,
+B009,"Looking back at July 17, 2022, which rule version applied to Pacific cod catcher boats under 60 feet fishing with pots or hook-and-line gear in Bering and Aleutian waters, taking later publications into account?",gpt-6.1-sol,
+B010,"Based only on rules published by February 13, 2022, which version of the Pacific cod rule for pot-gear vessels in Alaska's western Gulf was in effect on February 13, 2022?",gpt-6.1-terra,
+B011,"Based solely on publications available through November 5, 2015, which revision of the snapper and grouper rules for southern Atlantic waters would have applied on January 14, 2017?",gpt-6.1-sol,
+B012,"Looking only at rules published by October 4, 2018, which version of the boating regulation for the Maryland waters between Kent Island and Sandy Point was effective on May 1, 2019?",gpt-6.1-terra,
+B013,"Which version of the Gulf reef-fishing regulations applies today, November 23, 2026?",gpt-6.1-sol,
+B014,"According to publications available by November 18, 2024, which Pennsylvania regulatory program rule would apply on August 12, 2025?",gpt-6.1-terra,
+B015,"What was the newest published rule covering recreational gray triggerfish closures in the Gulf as of March 29, 2020, counting rules whose start dates were still ahead?",gpt-6.1-sol,
+B016,"Which version of the recreational closure rule for gray triggerfish in the Gulf of Mexico applies on November 23, 2026?",gpt-6.1-terra,copies more than three consecutive title words
+B017,"If we limit the sources to those published by April 2, 2017, which version of the southern Atlantic snapper and grouper regulations was operative on August 27, 2015?",gpt-6.1-sol,
+B018,"On November 23, 2026, which version of the Pacific cod rule applies to catcher vessels under 60 feet using pots or hook-and-line gear in the Bering Sea and the Aleutian Islands?",gpt-6.1-terra,copies more than three consecutive title words
+B019,"From the material published through November 9, 2021, which version of the operating rules for New River drawbridges in Fort Lauderdale, Florida, applied that same day, November 9, 2021?",gpt-6.1-sol,
+B020,"Using publications available through August 2, 2014, which Gulf of Mexico reef fish management rule applied on November 28, 2012?",gpt-6.1-terra,
+B021,"From material published on or before 24 August 2024, which version of Pennsylvania’s regulatory programme rules applied on that same date?",gpt-6.1-sol,
+B022,"Considering only material published by May 21, 2016, which version of the Pacific cod rule for the Bering Sea and the Aleutian Islands was in effect on September 3, 2017?",gpt-6.1-terra,copies more than three consecutive title words
+B023,"Which version of the telemarketing fee rules applied on 15 March 2025, taking later publications into account as well?",gpt-6.1-sol,
+B024,"By May 25, 2019, which version of the Great Lakes pilotage rate rule had been published most recently, regardless of whether it had taken effect?",gpt-6.1-terra,
+B025,"As of September 14, 2021, what was the latest published version of the local boating rule covering the stretch of Chesapeake Bay from Sandy Point to Kent Island in Maryland, whether or not it had taken effect?",gpt-6.1-sol,
+B026,"What was the latest published version of the federal reporting system rule for adoption and foster care as of January 4, 2025, including any version that had not yet taken effect?",gpt-6.1-terra,copies more than three consecutive title words
+B027,"By April 17, 2019, which version of the recreational gray triggerfish closure rule for Gulf waters had appeared most recently, including any version scheduled to take effect later?",gpt-6.1-sol,
+B028,"Looking only at rules available by August 22, 2022, which one governed Pacific cod fishing on March 1, 2023, for hook-and-line catcher vessels under 50 feet in the central Gulf of Alaska?",gpt-6.1-terra,
+B029,"Which version of the Massachusetts commercial summer flounder quota closure rules applies today, 23 November 2026?",gpt-6.1-sol,
+B030,"From the rules published by May 13, 2019, which version governing Atka mackerel fishing in the Bering Sea and the Aleutian Islands applied on September 3, 2017?",gpt-6.1-terra,copies more than three consecutive title words
+B031,"What was the newest published version of the rules setting the Atlantic commercial shark fishing season available by 15 December 2019, regardless of when it took effect?",gpt-6.1-sol,
+B032,"Which version of the federal adoption and foster-care reporting system rule is in effect on November 23, 2026?",gpt-6.1-terra,copies more than three consecutive title words
+B033,"Looking back with the benefit of later publications, which version of the South Atlantic snapper and grouper regulations applied on 28 July 2016?",gpt-6.1-sol,
+B034,"Given only the rules published through November 8, 2021, which Gulf of Mexico reef fish rule applied on May 17, 2022?",gpt-6.1-terra,
+B035,"If we limit the evidence to publications available by 31 January 2018, which version of Alaska’s subsistence migratory bird harvest rules applied on 31 May 2019?",gpt-6.1-sol,
+B036,"If we limit the search to rules published by January 30, 2020, which telemarketing sales fee rule was effective on September 13, 2019?",gpt-6.1-terra,
+B037,"Based solely on publications available by 13 March 2024, which version of the annual Pacific halibut management rules applied on 13 March 2024?",gpt-6.1-sol,
+B038,"As of November 23, 2026, which amendment governs the snapper and grouper fishery off the southern Atlantic states?",gpt-6.1-terra,copies more than three consecutive title words
+B039,"Restricting the evidence to publications available by January 9, 2026, which version of the AFCARS reporting rule applied on January 4, 2025?",gpt-6.1-sol,
+B040,"Which rule for the Atlantic commercial shark fishing season was in effect on December 7, 2021, based on publications available by June 20, 2021?",gpt-6.1-terra,
+B041,"As of 10 September 2017, what was the latest published revision of the telemarketing fee rules, including any revision still awaiting its effective date?",gpt-6.1-sol,
+B042,"As of August 12, 2025, what was the latest published update to Pennsylvania's regulatory program, regardless of when it took effect?",gpt-6.1-terra,
+B043,"By 14 March 2015, what was the newest rule issued for Alaska’s subsistence hunting of migratory birds, whether or not it had taken effect?",gpt-6.1-sol,
+B044,"By June 4, 2013, what was the latest published change to drawbridge operations on China Basin in San Francisco, including any change scheduled to take effect later?",gpt-6.1-terra,
+B045,"With later publications available to help establish the answer, what rule version governed Pacific cod fishing on March 1, 2023, by catcher boats under 50 feet using hook-and-line tackle in central Gulf of Alaska waters?",gpt-6.1-sol,copies more than three consecutive title words
+B046,"Based only on material published by April 1, 2013, what rule governed drawbridge operations on China Basin in San Francisco on July 8, 2014?",gpt-6.1-terra,
+B047,"Based on material published no later than 4 March 2026, which revision of the pilotage rate rules for the Great Lakes applied that day?",gpt-6.1-sol,
+B048,"Looking only at rules published by December 15, 2023, what possession limit adjustment applied to Atlantic herring in Management Area 3 on February 15, 2025?",gpt-6.1-terra,
+B049,"If we limit the sources to those published by 23 October 2020, which AFCARS reporting rule governed on 12 June 2020?",gpt-6.1-sol,
+B050,"What rule applied on April 17, 2019, to recreational gray triggerfish closures in the Gulf of Mexico, including anything published afterward?",gpt-6.1-terra,copies more than three consecutive title words
+B051,"With later publications available to help establish the answer, which rule covered Atka mackerel fishing in Bering Sea waters and around the Aleutians on 6 November 2018?",gpt-6.1-sol,
+B052,"From the rules published by April 20, 2015, which telemarketing sales fee schedule applied on September 15, 2016?",gpt-6.1-terra,
+B053,"Which bridge operating rule applied at China Basin in San Francisco on 2 July 2015, taking into account any relevant material published afterward?",gpt-6.1-sol,
+B054,"Based only on material published through December 2, 2018, what rule applied that day to Pacific cod caught with hook-and-line gear by vessels under 50 feet in the central Gulf of Alaska?",gpt-6.1-terra,copies more than three consecutive title words
+B055,"What was the newest published version available on February 21, 2016, of the rule adding plants resistant to black stem rust, regardless of when it became effective?",gpt-6.1-sol,
+B056,"Looking only at publications available by March 9, 2013, which Alaska subsistence rule for taking migratory birds applied on that date?",gpt-6.1-terra,
+B057,"From the publications available by 12 June 2014, which rule would have applied on 1 February 2015 to Atka mackerel fishing around the Aleutians and in Bering Sea waters?",gpt-6.1-sol,
+B058,"From publications issued no later than October 4, 2017, what rule would apply on January 14, 2019, to Pacific cod caught by vessels under 60 feet using hooks or pots in the Bering Sea and Aleutians?",gpt-6.1-terra,copies more than three consecutive title words
+B059,"As of today, 23 November 2026, which revision of the cellular service rules covering licensing in unserved areas currently applies?",gpt-6.1-sol,
+B060,"Using the telemarketing sales fee rules published through October 11, 2017, which fee schedule applied on September 22, 2018?",gpt-6.1-terra,
+B061,"What was the latest published version available as of July 18, 2021, of the Pacific cod rule for catcher boats under 60 feet using pots or hook-and-line rigs in Alaska’s Bering Sea/Aleutian waters, whether or not it had taken effect?",gpt-6.1-sol,
+B062,"Based on what was available by December 5, 2023, which Atlantic commercial shark fishing year rule was in effect that day?",gpt-6.1-terra,
+B063,"If we consult only material published on or before January 13, 2026, which version of the CPSC safety requirements for gates and child enclosures would apply on May 25, 2026?",gpt-6.1-sol,
+B064,"Which FCC rule governing cellular licensing in unserved areas applied on August 18, 2018, taking later publications into account?",gpt-6.1-terra,
+B065,"From the publications available on January 17, 2023, which version of the Pacific cod rule applied that day to catcher boats under 60 feet fishing with pots or hook-and-line rigs in Alaska’s Bering Sea/Aleutian waters?",gpt-6.1-sol,
+B066,"By October 3, 2020, what was the latest published framework for the northeastern monkfish fishery, regardless of when it took effect?",gpt-6.1-terra,
+B067,"Which version of Pennsylvania’s regulatory programme governed on July 25, 2017, based solely on material published no later than April 14, 2018?",gpt-6.1-sol,
+B068,"As of November 23, 2026, which rule applies to Pacific cod caught by hook-and-line vessels under 50 feet in the central Gulf of Alaska?",gpt-6.1-terra,
+B069,"As of August 27, 2015, which version of the South Atlantic snapper and grouper regulations had taken effect, considering only material released by that date?",gpt-6.1-sol,
+B070,"Which rule governs Pacific cod fishing in the Bering Sea and Aleutians on November 23, 2026?",gpt-6.1-terra,copies more than three consecutive title words
+B071,"Which version of Pennsylvania’s regulatory programme was operative on July 12, 2025, according to publications available by that same day?",gpt-6.1-sol,
+B072,"Looking at the full publication record, which version of Pennsylvania's regulatory program was effective on April 27, 2022?",gpt-6.1-terra,
+B073,"With April 26, 2018, as the cutoff for published material, which version of the bridge operating rules for San Francisco’s China Basin applied on November 8, 2017?",gpt-6.1-sol,
+B074,"Which Atlantic commercial shark fishing year rule is effective on November 23, 2026?",gpt-6.1-terra,
+B075,"Based on what had appeared in print by June 11, 2024, which version of the Pacific cod rule covered January 17, 2023, for catcher boats under 60 feet using pots or hook-and-line rigs in Alaska’s Bering Sea/Aleutian waters?",gpt-6.1-sol,
+B076,"Considering only publications through July 1, 2025, which rule covered Pacific ocean perch in the western Aleutian district on September 6, 2024?",gpt-6.1-terra,copies more than three consecutive title words
+B077,"Drawing only on material released through September 28, 2026, which version of Pennsylvania’s regulatory programme was effective on July 12, 2025?",gpt-6.1-sol,
+B078,"On November 23, 2026, which fee schedule applies under the FTC's telemarketing sales regulations?",gpt-6.1-terra,
+B079,"If we limit the search to publications issued by January 28, 2016, which version of the special boating rule for the stretch of Chesapeake Bay linking Sandy Point with Kent Island in Maryland applied on April 20, 2017?",gpt-6.1-sol,
+B080,"Using the record available through November 29, 2024, which Pacific halibut catch-sharing and annual management measures were in effect on March 17, 2025?",gpt-6.1-terra,
+B081,"Which Atlantic herring possession-limit rule for Area 3 applied on February 15, 2025, taking account of later publications too?",gpt-6.1-sol,
+B082,"According to material published by May 27, 2026, what rule governed Pacific cod fishing in the Bering Sea and Aleutians on September 2, 2024?",gpt-6.1-terra,copies more than three consecutive title words
+B083,"As of November 15, 2021, what was the latest published edition of the CPSC rule covering safety requirements for gates and protective enclosures, whether or not it had taken effect?",gpt-6.1-sol,
+B084,"Looking only at material published by August 15, 2015, which telemarketing sales fee schedule applied on September 15, 2013?",gpt-6.1-terra,
+B085,"Looking only at rules published by October 3, 2020, which edition of the Atka mackerel rule for Alaska’s Bering Sea and the Aleutian Islands applied that day?",gpt-6.1-sol,
+B086,"As of January 4, 2025, which rule for the federal adoption and foster care data reporting system was in effect, based only on publications available by that date?",gpt-6.1-terra,copies more than three consecutive title words
+B087,"From publications available by December 7, 2021, which Atlantic commercial shark fishing rule governed on that same date?",gpt-6.1-sol,
+B088,"By April 23, 2014, what was the latest published rule for Alaska's subsistence harvest of migratory birds, regardless of whether it had taken effect?",gpt-6.1-terra,
+B089,"Which version of the Gulf reef-fish management amendment rule was the last to be published by May 7, 2015, counting versions whose effective dates were still ahead?",gpt-6.1-sol,
+B090,"What rule was in effect on January 14, 2019, for Pacific cod caught in the Bering Sea and Aleutians by vessels under 60 feet using hooks or pots, if we consider only material published by that day?",gpt-6.1-terra,copies more than three consecutive title words
+B091,"With May 29, 2025 as the cutoff for publications, which rule covering pot-caught Pacific cod in the western Gulf of Alaska applied on February 20, 2024?",gpt-6.1-sol,
+B092,"Which drawbridge operating rule for the Northeast Cape Fear River in Wilmington, North Carolina, applies today, November 23, 2026?",gpt-6.1-terra,copies more than three consecutive title words
+B093,"Which edition of the yearly Pacific halibut management and catch-sharing rules applies today, November 23, 2026?",gpt-6.1-sol,
+B094,"What telemarketing sales fee rule was effective on September 13, 2019, based on publications available by that same date?",gpt-6.1-terra,
+B095,"What was the newest published revision to the South Atlantic snapper and grouper rule as of October 8, 2013, even if its effective date was still ahead?",gpt-6.1-sol,
+B096,"Which Great Lakes pilotage rate rule is in effect on November 23, 2026?",gpt-6.1-terra,
+B097,"Considering only material published by March 23, 2016, which edition of the cellular licensing rule for unserved areas would apply on April 27, 2017?",gpt-6.1-sol,
+B098,"Looking only at material published by March 1, 2023, what rule applied that day to Pacific cod caught with hook-and-line gear by vessels under 50 feet in the central Gulf of Alaska?",gpt-6.1-terra,copies more than three consecutive title words
+B099,"If we limit the sources to those published by September 23, 2016, which edition of the rule for Pacific cod caught with pots in the western Gulf of Alaska applied on February 18, 2017?",gpt-6.1-sol,
+B100,"As of February 20, 2024, what published rule was in effect that day for Pacific cod fishing with pots in the western Gulf of Alaska?",gpt-6.1-terra,
+B101,"Looking back with the benefit of later publications, which version of the Atka mackerel rule for Alaska’s Bering Sea and the Aleutian Islands applied on February 1, 2015?",gpt-6.1-sol,
+B102,"Which FCC rule on licensing unserved cellular areas applied on April 27, 2017, taking later publications into account?",gpt-6.1-terra,
+B103,"By August 27, 2015, what was the latest published revision to the snapper-grouper rule for the southern Atlantic coast, whether or not it had taken effect?",gpt-6.1-sol,
+B104,"Based only on material published by March 16, 2021, what drawbridge operating rule for the New River in Fort Lauderdale applied on November 9, 2021?",gpt-6.1-terra,
+B105,"From material published no later than April 25, 2020, can you identify the Great Lakes pilotage pricing rule that applied that day?",gpt-6.1-sol,
+B106,"What was the latest published framework for the northeastern U.S. monkfish fishery as of September 12, 2026, including any version that had not yet taken effect?",gpt-6.1-terra,
+B107,"If we limit our sources to publications available by June 17, 2020, which revision of Pennsylvania’s regulatory programme would apply on November 24, 2020?",gpt-6.1-sol,
+B108,"Based on publications available by April 28, 2016, which snapper-grouper fishing rule off the southern Atlantic states would have applied on February 24, 2017?",gpt-6.1-terra,copies more than three consecutive title words
+B109,"Which version of the Gulf reef-fish management amendment rule was legally operative on November 28, 2012, allowing publications from after that date to inform the answer?",gpt-6.1-sol,
+B110,"As of October 6, 2017, which rule listing plants resistant to black stem rust was effective, based on publications through that date?",gpt-6.1-terra,
+B111,"For the drawbridge operating rule at China Basin in San Francisco, which revision had appeared most recently by July 13, 2017, regardless of when it applied?",gpt-6.1-sol,
+B112,"From what had been published by November 13, 2019, which Great Lakes pilotage rate rule applied on May 25, 2019?",gpt-6.1-terra,
+B113,"As of June 12, 2020, what was the newest published AFCARS rule, including any revision still awaiting its effective date?",gpt-6.1-sol,
+B114,"What rule applied on January 21, 2020, to Pacific cod caught in the Bering Sea and Aleutian Islands by vessels under 60 feet using pots or hook-and-line gear? You can consider material published after that date.",gpt-6.1-terra,copies more than three consecutive title words
+B115,"Which version of the northeastern US monkfish framework rule governed on October 3, 2020, according to information published by that same date?",gpt-6.1-sol,
+B116,"Given only information published by January 15, 2023, what Atlantic herring possession limit applied in northeastern management area 3 on that date?",gpt-6.1-terra,
+B117,"Among revisions to Pennsylvania’s regulatory programme published on or before January 31, 2026, which came last, even if its effective date was still ahead?",gpt-6.1-sol,
+B118,"Which fees under the telemarketing sales rule applied on September 15, 2013, according to information published by then?",gpt-6.1-terra,
+B119,"Using later publications as needed, which version, if any, applied on October 21, 2019, to Pacific cod fishing with pots in the western management area of Alaska’s gulf?",gpt-6.1-sol,
+B120,"What Atlantic herring possession limit is effective in northeastern management area 3 today, November 23, 2026?",gpt-6.1-terra,
+B121,"Based solely on material released by June 30, 2012, which Pacific cod fishing rule applied around the Aleutians and in the Bering Sea on August 27, 2013?",gpt-6.1-sol,copies more than three consecutive title words
+B122,"Which rule governed Pacific ocean perch fishing in the western Aleutian district on November 2, 2025, including any relevant material published later?",gpt-6.1-terra,copies more than three consecutive title words
+B123,"Which Pacific cod fishing rule governed the Bering Sea and waters around the Aleutians on September 2, 2024, taking later publications into account as well?",gpt-6.1-sol,copies more than three consecutive title words
+B124,"Based only on material published by August 29, 2011, what rule applied on January 30, 2013, to pot-gear vessels fishing for Pacific cod in the western Gulf of Alaska?",gpt-6.1-terra,
+B125,"From publications available through February 18, 2017, which Alaska subsistence rule for harvesting migratory birds applied on March 14, 2015?",gpt-6.1-sol,
+B126,"For recreational gray triggerfish fishing in the Gulf of Mexico, what rule was in effect on March 29, 2020, taking later publications into account?",gpt-6.1-terra,copies more than three consecutive title words
+B127,"With November 23, 2026 as the cutoff for published sources, which rule covering Pacific Ocean perch fishing around the western Aleutians was operative on November 2, 2025?",gpt-6.1-sol,
+B128,"As of April 14, 2022, what was the latest published revision of the Great Lakes pilotage rate rule, regardless of whether it had taken effect?",gpt-6.1-terra,
+B129,"Looking only at information published through April 20, 2017, which boating regulation covered Chesapeake Bay waters from Sandy Point across to Kent Island, Maryland, on April 20, 2017?",gpt-6.1-sol,
+B130,"From material published no later than June 4, 2025, which rule applied on March 18, 2025, to Pacific cod caught with hook-and-line gear by vessels under 50 feet in the central Gulf of Alaska?",gpt-6.1-terra,copies more than three consecutive title words
+B131,"Which version of the rules setting Atlantic commercial shark fishing seasons and quotas governed December 15, 2019, according to sources published by October 13, 2020?",gpt-6.1-sol,
+B132,"From the rules published through May 31, 2019, which governed Alaska's subsistence harvest of migratory birds on that date?",gpt-6.1-terra,
+B133,"Restricting the search to material published by July 26, 2023, which Pacific cod rule applied on March 16, 2022 to hook-and-line catcher boats under 50 feet long in Alaska’s central Gulf regulatory area?",gpt-6.1-sol,
+B134,"What published rule was in effect on September 3, 2017, for Pacific cod fishing in the Bering Sea and Aleutian Islands, considering only material available by that date?",gpt-6.1-terra,copies more than three consecutive title words
+B135,"Allowing later publications to clarify the record, which version of the fishing rule for Pacific Ocean perch around the western Aleutians covered September 6, 2024?",gpt-6.1-sol,
+B136,"Using material available by March 12, 2016, which Pacific cod fishing rule for the Bering Sea and Aleutian Islands applied on September 2, 2014?",gpt-6.1-terra,copies more than three consecutive title words
+B137,"With December 28, 2014 as the cutoff for publications, which Gulf of Mexico reef-fishing rule governed on February 14, 2013?",gpt-6.1-sol,
+B138,"Based on material published by August 27, 2021, which CPSC rule for gates and enclosures applied on December 18, 2022?",gpt-6.1-terra,copies more than three consecutive title words
+B139,"Which version of the recreational groundfish rules for the northeastern U.S. applied on July 29, 2017, according to material published no later than October 15, 2017?",gpt-6.1-sol,
+B140,"According to material published by March 29, 2023, which rule governing the Atlantic commercial shark fishing year applied on December 5, 2023?",gpt-6.1-terra,
+B141,"Based solely on material released by 5 November 2022, which edition of the Pacific halibut catch-sharing and annual management rules applied on 3 March 2023?",gpt-6.1-sol,
+B142,"Based only on material published by November 3, 2012, which Gulf of Mexico reef fish amendment was in effect that day?",gpt-6.1-terra,
+B143,"If we limit our sources to publications issued by October 14, 2019, which Atka mackerel fishing rule covered the Bering Sea and waters around the Aleutians on November 6, 2018?",gpt-6.1-sol,copies more than three consecutive title words
+B144,"Which rule governed pot-gear fishing for Pacific cod in the western Gulf of Alaska on January 30, 2013, taking later publications into account?",gpt-6.1-terra,
+B145,"Which edition of the South Atlantic snapper and grouper regulations governed on 5 August 2015, taking account of later publications as well?",gpt-6.1-sol,
+B146,"Looking at all publications available since then, which telemarketing sales fee schedule applied on September 22, 2018?",gpt-6.1-terra,
+B147,"With later publications available to consult, which local boating rule applied on 14 September 2021 in the Chesapeake Bay waters from Sandy Point to Kent Island, Maryland?",gpt-6.1-sol,
+B148,"What Great Lakes pilotage rate provisions were in effect on April 14, 2022, considering publications issued afterward as well?",gpt-6.1-terra,
+B149,"Restricting the evidence to publications available by 16 November 2021, which edition of the recreational gray triggerfish closure rule for the Gulf waters off the United States applied on 29 March 2020?",gpt-6.1-sol,
+B150,"Which framework for the northeastern U.S. monkfish fishery is in effect today, November 23, 2026?",gpt-6.1-terra,
+B151,"From the information released by 29 November 2017, which rule would have governed Pacific cod fishing on 2 December 2018 for hook-and-line catcher boats under 50 feet long in Alaska’s central Gulf regulatory area?",gpt-6.1-sol,
+B152,"Looking only at publications available by November 19, 2021, which rule applied on July 18, 2021, to Pacific cod caught with hook-and-line or pot gear by vessels under 60 feet in the Bering Sea and Aleutians?",gpt-6.1-terra,copies more than three consecutive title words
+B153,"For 9 February 2019, which Pacific cod rule covered hook-and-line catcher boats shorter than 50 feet in Alaska’s central Gulf regulatory area, allowing evidence published after that day?",gpt-6.1-sol,
+B154,"As of November 23, 2026, which rule governs the Atka mackerel fishery in the Bering Sea and Aleutians?",gpt-6.1-terra,copies more than three consecutive title words
+B155,"As of 20 April 2017, what was the latest issued edition of the local boating rule covering Chesapeake Bay waters from Sandy Point to Kent Island, Maryland, regardless of whether its effective date had arrived?",gpt-6.1-sol,
+B156,"What version of Pennsylvania's regulatory program is in effect on November 23, 2026?",gpt-6.1-terra,
+B157,"For recreational groundfish fishing in the northeastern U.S., which version of the rules applies today, November 23, 2026?",gpt-6.1-sol,
+B158,"If we limit the search to material published by February 9, 2014, what operating rule applied to the China Basin drawbridge in San Francisco on June 4, 2013?",gpt-6.1-terra,
+B159,"By 25 May 2026, which edition of the CPSC requirements governing the safety of gates and enclosures had appeared most recently, including any edition scheduled to take effect later?",gpt-6.1-sol,
+B160,"With the benefit of later publications, which Pacific halibut catch-sharing management measures were in effect on March 3, 2023?",gpt-6.1-terra,
+B161,"By 3 November 2012, what was the latest published revision of Gulf of Mexico reef fish rules, whether or not it had taken effect?",gpt-6.1-sol,
+B162,"Which CPSC rule for gates and enclosures applies on November 23, 2026?",gpt-6.1-terra,copies more than three consecutive title words
+B163,"From material published no later than 6 September 2026, which revision of the Pacific ocean perch rules for the western Aleutians applied on that same date?",gpt-6.1-sol,
+B164,"On November 23, 2026, which version of Alaska’s subsistence rules for harvesting migratory birds applies?",gpt-6.1-terra,
+B165,"Looking only at publications available by 28 July 2016, which revision governed snapper and grouper fishing along the southern Atlantic coast on 28 July 2016?",gpt-6.1-sol,
+B166,"From the rules published by January 29, 2016, which one governed Atka mackerel fishing in the Bering Sea and Aleutians on that date?",gpt-6.1-terra,copies more than three consecutive title words
+B167,"Which revision of the rules for catching Pacific cod with pots in western Gulf of Alaska waters applies today, 23 November 2026?",gpt-6.1-sol,
+B168,"On November 23, 2026, which rule applies to Pacific ocean perch fishing in the western Aleutian district?",gpt-6.1-terra,copies more than three consecutive title words
+B169,"What version of the Atka mackerel fishing rules applied around the Aleutians and in the Bering Sea on May 1, 2013, judging solely from material published on or before January 30, 2013?",gpt-6.1-sol,copies more than three consecutive title words
+B170,"By September 14, 2014, what was the latest published version of the telemarketing sales fee rule, regardless of whether it had taken effect?",gpt-6.1-terra,
+B171,"As of today, 23 November 2026, which revision applies to adding plant species and varieties recognized as resistant to black stem rust?",gpt-6.1-sol,
+B172,"As of November 23, 2026, which version of the drawbridge operating rules for China Basin in San Francisco is in force?",gpt-6.1-terra,
+B173,"Which revision governed drawbridge operations at San Francisco’s China Basin on 8 July 2014, taking account of later publications too?",gpt-6.1-sol,
+B174,"What version of the New River drawbridge operating rules in Fort Lauderdale applies on November 23, 2026?",gpt-6.1-terra,
+B175,"As of 27 April 2017, what was the newest published revision of cellular licensing rules for areas without service, including revisions whose effective dates were still ahead?",gpt-6.1-sol,
+B176,"Based on publications available through May 28, 2018, which version of the Massachusetts commercial summer flounder quota rule was effective on August 20, 2016?",gpt-6.1-terra,
+B177,"Based solely on material published through 24 March 2020, which revision governed fishing for Pacific cod with pots in western Gulf of Alaska waters on 28 January 2019?",gpt-6.1-sol,
